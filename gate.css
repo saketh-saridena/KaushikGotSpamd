@@ -21,7 +21,7 @@ body {
     var(--maroon);
 }
 [hidden] { display: none !important; }
-.gate { min-height: 100svh; display: grid; place-items: center; padding: max(20px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom)); }
+.gate { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: max(20px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom)); }
 .card {
   position: relative;
   width: min(440px, 100%);
@@ -31,7 +31,7 @@ body {
   box-shadow: 0 0 0 5px var(--paper), 0 0 0 6.5px var(--gold), 0 30px 70px rgba(20, 4, 8, .5);
 }
 .seal {
-  position: absolute; left: 50%; top: 0; translate: -50% -50%;
+  position: absolute; left: 50%; top: 0; margin: -38px 0 0 -38px;
   display: grid; place-items: center; width: 76px; height: 76px;
   grid-auto-flow: column; grid-auto-columns: max-content; justify-content: center; align-content: center;
   border-radius: 47% 53% 50% 50% / 52% 48% 53% 47%;

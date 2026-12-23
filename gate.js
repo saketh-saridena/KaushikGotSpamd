@@ -255,11 +255,17 @@ applyCrimsonSkin();
     .home-art.is-shown{opacity:1;transform:none}
     /* Simplified homepage: smaller picture, minimal decor */
     .home-art{width:min(400px,78vw)!important}
-    #welcome::before{display:none!important}
+    #welcome::before{display:block!important;opacity:.22!important}
     .frame-decor.bottom{display:none!important}
-    .frame-decor.left,.frame-decor.right{display:none!important}
+    .frame-decor.left,.frame-decor.right{width:min(46px,11vw)!important;opacity:.42}
     .frame-decor.top{height:min(110px,14vh)!important;opacity:.55;background-position:center top!important}
     @media(min-width:701px){.home-art{width:min(400px,78%)!important}}
+    #welcome{background:#fff8ec!important}
+    #welcome .hero-copy{background:transparent!important}
+    .frame-decor{background-color:#fff8ec;filter:saturate(.62)}
+    .frame-decor.left{-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}
+    .frame-decor.right{-webkit-mask-image:linear-gradient(270deg,#000 55%,transparent);mask-image:linear-gradient(270deg,#000 55%,transparent)}
+    .frame-decor.top{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
     @media(min-width:701px){
      .home-art{width:min(460px,100%)!important}
      #welcome .hero-copy>*{max-width:100%}

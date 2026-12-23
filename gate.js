@@ -95,6 +95,7 @@
       const html = await res.text();
       view.set(name);
       document.open();
+      if (name === "invitation") prepareCover();
       document.write(html);
       document.close();
     } catch (err) {
@@ -106,6 +107,15 @@
   }
 
   /* The guest copy saves real RSVPs. A personal link (?i=...) shows that party's own events. */
+  function prepareCover() {
+    // document.write can pause at a stylesheet before the cover is parsed.
+    function applyCover() {
+      try { installWeddingCover(); } catch (err) { console.warn("Using original invitation cover", err); }
+    }
+    document.addEventListener("DOMContentLoaded", applyCover, { once: true });
+    queueMicrotask(applyCover);
+  }
+
   function installWeddingCover(){
    const cover=document.getElementById('cover'), photo=document.querySelector('.hero-photo img'), button=document.getElementById('open');
    if(!cover||!photo||!button||!cover.contains(button)||cover.dataset.fold)return;
@@ -164,8 +174,8 @@
       const res = await call(`/storage/v1/object/private-site/guest.html?v=${Date.now()}`);
       const html = await res.text();
       document.open();
+      prepareCover();
       document.write(html);
-      try { installWeddingCover(); } catch (err) { console.warn("Using original invitation cover", err); }
       document.close();
     } catch {
       say('The invitation could not open. Check your connection and refresh the page.');

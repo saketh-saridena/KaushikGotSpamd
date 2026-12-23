@@ -257,8 +257,8 @@ applyCrimsonSkin();
     .home-art{width:min(400px,78vw)!important}
     #welcome::before{display:none!important}
     .frame-decor.bottom{display:none!important}
-    .frame-decor.left,.frame-decor.right{width:min(42px,10vw)!important;opacity:.38}
-    .frame-decor.top{height:min(64px,10vh)!important;opacity:.5}
+    .frame-decor.left,.frame-decor.right{display:none!important}
+    .frame-decor.top{height:min(110px,14vh)!important;opacity:.55;background-position:center top!important}
     @media(min-width:701px){.home-art{width:min(400px,78%)!important}}
     @media(min-width:701px){
      .home-art{width:min(460px,100%)!important}

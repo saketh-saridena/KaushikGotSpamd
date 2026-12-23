@@ -325,7 +325,7 @@ applyCrimsonSkin();
       const save=document.createElement('div');save.className='save-date';
       save.innerHTML='<p class="sd-label">Save the date</p><p class="sd-date">14th March 2027</p>';
       card.append(save);
-      count.remove();
+      count.style.display='none'; /* keep #count in DOM: guest countdown() writes to it */
       const boxes=document.createElement('div');boxes.className='count-boxes';
       boxes.innerHTML=['Days','Hours','Minutes','Seconds'].map(u=>
         '<div class="count-box"><b>00</b><span>'+u+'</span></div>').join('');
@@ -408,6 +408,14 @@ applyCrimsonSkin();
       if(reduced)reveal();
     }
 
+
+    const tag=document.querySelector('#welcome .hashtag');
+    if(tag&&!document.querySelector('.home-place')){
+      const place=document.createElement('p');place.className='home-place';
+      place.textContent='Dallas, TX';
+      place.style.cssText='font-family:Cormorant Garamond,Georgia,serif;font-size:1.45rem;letter-spacing:.14em;color:#8e1230;margin:.1em 0 .4em;text-transform:uppercase';
+      tag.after(place);
+    }
     const EVENT_DETAILS={
       pellikuthuru:{name:'Pellikuthuru',when:'Thursday, March 11, 2027',time:'8:00 AM – 1:00 PM',where:'Venue to be announced',attire:'To be announced',tag:'Spandana becomes the bride.'},
       mehendi:{name:'Mehendi',when:'Thursday, March 11, 2027',time:'6:00 – 9:00 PM',where:'Venue to be announced',attire:'To be announced',tag:'Lantern light, darkening hands.'},

@@ -151,7 +151,13 @@
    ${laptop ? `@media (orientation:landscape){
  #cover[data-fold]{perspective:140vh}
  #cover .veil{position:absolute;inset:-12%;background:center 42% / cover;filter:blur(35px) brightness(.36) saturate(.82);transition:opacity 1s .23s}
- #cover.is-open .veil{opacity:0}
+ #cover[data-fold] .leaf{transition:transform .96s .045s cubic-bezier(.32,.12,.18,1);will-change:transform}
+ #cover[data-fold].is-open .leaf.left{transform:rotateY(-90deg)}
+ #cover[data-fold].is-open .leaf.right{transform:rotateY(90deg)}
+ #cover[data-fold].is-open .leaf{box-shadow:none;outline:none}
+ #cover[data-fold].is-open .veil{opacity:1}
+ #cover[data-fold]{transition:opacity .39s 1.03s}
+ #cover[data-fold] #open.foldSeal{transition:opacity .18s,transform .24s}
  #cover .leaf{top:4vh;bottom:4vh;left:calc(50% - 30.66667vh);outline:1px solid #eed191;box-shadow:0 12px 38px #20090355}
  #cover .leaf.right{left:50%;right:calc(50% - 30.66667vh)}
  #cover .sprig{width:19vh}

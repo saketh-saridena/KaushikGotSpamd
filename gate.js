@@ -119,6 +119,11 @@
   function installWeddingCover(){
    const cover=document.getElementById('cover'), photo=document.querySelector('.hero-photo img'), button=document.getElementById('open');
    if(!cover||!photo||!button||!cover.contains(button)||cover.dataset.fold)return;
+   // iPadOS can report a desktop Mac identity, even with a trackpad attached.
+   const mobile = /Android|iPad|iPhone|iPod|Mobile/i.test(navigator.userAgent)
+     || (/Mac/i.test(navigator.platform) && navigator.maxTouchPoints > 1)
+     || navigator.userAgentData?.mobile === true;
+   const laptop = !mobile && matchMedia('(hover:hover) and (pointer:fine)').matches;
    const style=document.createElement('style');
    style.textContent=`
    #cover[data-fold]{position:fixed;inset:0;overflow:hidden;display:grid;place-items:center;padding:0;margin:0;background:transparent;z-index:60;transition:opacity .24s 1.27s;visibility:visible;perspective:150vw}
@@ -143,6 +148,16 @@
    #cover #open.foldSeal:is(:before,:after){content:none}
    #cover .foldSeal svg{width:100%;height:auto;display:block;overflow:visible}
    #cover.is-open #open.foldSeal{opacity:0;transform:translate(-50%,-50%) scale(1.16)}
+   ${laptop ? `@media (orientation:landscape){
+ #cover[data-fold]{perspective:140vh}
+ #cover .veil{position:absolute;inset:-12%;background:center 42% / cover;filter:blur(35px) brightness(.36) saturate(.82);transition:opacity 1s .23s}
+ #cover.is-open .veil{opacity:0}
+ #cover .leaf{top:4vh;bottom:4vh;left:calc(50% - 30.66667vh);outline:1px solid #eed191;box-shadow:0 12px 38px #20090355}
+ #cover .leaf.right{left:50%;right:calc(50% - 30.66667vh)}
+ #cover .sprig{width:19vh}
+ #cover #open.foldSeal{top:74%;width:min(29vh,254px)}
+ }
+ @media (orientation:portrait){#cover .veil{display:none}}` : ''}
    @media(prefers-reduced-motion:reduce){#cover[data-fold],#cover .leaf,#cover #open.foldSeal{transition:none}}
    `;
    const stems=Array.from({length:7},(_,i)=>`<g transform="translate(${23+i*19} ${37-16*Math.sin(i*.45)}) rotate(${-30+i*6})"><path d="M0 0 Q4 -13 17 -10 Q12 1 0 0 M0 0 Q10 0 13 12 Q2 11 0 0" fill="#fbe6b3" fill-opacity=".74"/></g>`).join('');
@@ -163,7 +178,15 @@
    <path d="M64 80H102M118 80H156M106 80l4 -4 4 4 -4 4Z" stroke="#bf8c46" fill="#bf8c46"/>
    <text x="111" y="102" font-family="Georgia,serif" font-size="12" letter-spacing="2">TAP TO OPEN</text>
    <text x="110" y="121" font-family="Georgia,serif" font-size="10" fill="#805335">&#9834; With music</text></g></svg>`;
-   document.head.append(style);cover.dataset.fold='yes';cover.replaceChildren(...halves,button);
+   document.head.append(style);cover.dataset.fold='yes';
+   if (laptop) {
+     const veil = document.createElement('div');
+     veil.className = 'veil';
+     veil.style.backgroundImage = 'url("' + photo.src + '")';
+     cover.replaceChildren(veil, ...halves, button);
+   } else {
+     cover.replaceChildren(...halves, button);
+   }
   }
 
   async function openGuest() {

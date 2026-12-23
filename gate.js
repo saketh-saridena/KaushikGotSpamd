@@ -127,6 +127,129 @@ enhanceWelcome();
     queueMicrotask(applyCover);
   }
 
+  /* Crimson skin from the reel preview: homepage without photo, calligraphy
+     names, ivory/peach sections, garlands, petals, clear event details.
+     Visual only; RSVP, guest visibility, and Supabase data are untouched. */
+  function applyCrimsonSkin(){
+    const font=document.createElement('link');
+    font.rel='stylesheet';
+    font.href='https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap';
+    document.head.append(font);
+    const style=document.createElement('style');
+    style.textContent=`
+    html{background:#4a0613}
+    body{background:linear-gradient(180deg,#fdeeda,#fff8ec 40%,#fbe3d9)}
+    #welcome .hero-names{font-family:'Pinyon Script',cursive!important;color:#8e1230!important;
+     font-size:min(8.5vw,13vh)!important;line-height:1.15!important}
+    @media(max-width:900px){#welcome .hero-names{font-size:min(14vw,72px)!important}}
+    #welcome{grid-template-columns:1fr!important}
+    #welcome .hero-photo{display:none!important}
+    #welcome .hero-copy{align-items:center;text-align:center;max-width:760px;margin-inline:auto;
+     min-height:calc(100svh - var(--bar-h));justify-content:center}
+    .schedule,.travel{background:linear-gradient(180deg,#fff8ec,#fdeeda)}
+    .invite,.yours{background:radial-gradient(120% 80% at 50% 0%,#7d1024,#4a0613)}
+    .event{--bg:#fff8ec;--fg:#2a1410;--soft:#66564a;--line:rgba(42,20,16,.16);--accent:#8e1230;
+     background:linear-gradient(180deg,var(--tint,#fff8ec),#fff8ec)}
+    #pellikuthuru{--tint:#fdeef2}#mehendi{--tint:#eef6e4}#haldi{--tint:#fff3cf}
+    #sangeet{--tint:#f4ecf8}#wedding{--tint:#fdeadd}
+    .event h2{color:#8e1230}
+    .rsvp{border:1px solid rgba(184,134,43,.5);border-radius:14px}
+    .save{background:#6d0a1c;border-radius:999px}.save:hover{background:#8e1230}
+    section{position:relative}
+    .edge-art{position:absolute;top:0;left:0;right:0;height:60px;pointer-events:none;z-index:0}
+    .edge-art svg{width:100%;height:100%}
+    #petals{position:fixed;inset:0;width:100%;height:100%;z-index:65;pointer-events:none}
+    @media(prefers-reduced-motion:reduce){#petals{display:none}}
+    `;
+    document.head.append(style);
+
+    const EVENT_DETAILS={
+      pellikuthuru:{name:'Pellikuthuru',when:'Thursday, March 11, 2027',time:'8:00 AM – 1:00 PM',where:'Venue to be announced',attire:'To be announced',tag:'Spandana becomes the bride.'},
+      mehendi:{name:'Mehendi',when:'Thursday, March 11, 2027',time:'6:00 – 9:00 PM',where:'Venue to be announced',attire:'To be announced',tag:'Lantern light, darkening hands.'},
+      sangeet:{name:'Engagement & Sangeet',when:'Friday, March 12, 2027',time:'7:00 PM – 1:00 AM',where:'Avula Ranch',attire:'To be announced',tag:'Everybody dances. Yes, you too.'},
+      haldi:{name:'Haldi',when:'Saturday, March 13, 2027',time:'9:00 AM – 1:00 PM',where:'Venue to be announced',attire:'To be announced',tag:'Turmeric, and plenty of it.'},
+      wedding:{name:'Wedding',when:'Sunday, March 14, 2027',time:'8:00 AM – 3:00 PM · Muhurtham 11:25 AM',where:'Avula Ranch',attire:'To be announced',tag:'The muhurtham.'}
+    };
+    const factsFor=d=>'<dt>Time</dt><dd>'+d.time+'</dd><dt>Where</dt><dd>'+d.where
+      +'</dd><dt>Attire</dt><dd>'+d.attire+'</dd>';
+    // A personal link (?i=...) must only ever show that party's own events,
+    // so the all-events fallback runs only without one (host preview/public).
+    const personal=new URLSearchParams(location.search).has('i');
+    function fillEventDetails(){
+      Object.keys(EVENT_DETAILS).forEach(id=>{
+        const sec=document.getElementById(id),d=EVENT_DETAILS[id];
+        if(!sec)return;
+        const when=sec.querySelector('.event-when');if(when)when.textContent=d.when;
+        const facts=sec.querySelector('.facts');if(facts)facts.innerHTML=factsFor(d);
+      });
+      if(personal)return;
+      const days=document.getElementById('days');
+      if(days&&!days.children.length){
+        days.innerHTML=Object.keys(EVENT_DETAILS).map(id=>{
+          const d=EVENT_DETAILS[id];
+          return '<li class="day-item"><a href="#'+id+'"><span class="day-text">'
+            +'<span class="day-date">'+d.when+'</span><b>'+d.name+'</b>'
+            +'<small>'+d.time+' · '+d.where+'</small></span></a></li>';
+        }).join('');
+      }
+      const events=document.getElementById('events');
+      if(events&&!events.children.length){
+        events.innerHTML=Object.keys(EVENT_DETAILS).map(id=>{
+          const d=EVENT_DETAILS[id];
+          return '<section id="'+id+'" class="event" data-track="'+id+'">'
+            +'<div class="event-copy"><p class="event-when">'+d.when+'</p>'
+            +'<h2>'+d.name+'</h2><p class="tagline">'+d.tag+'</p>'
+            +'<dl class="facts">'+factsFor(d)+'</dl>'
+            +'<p class="preview-note">RSVP opens on your personal invitation link.</p>'
+            +'</div></section>';
+        }).join('');
+      }
+    }
+    setTimeout(fillEventDetails,1200);
+    setTimeout(fillEventDetails,3500);
+
+    const garland='<svg viewBox="0 0 600 60" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g>'
+     +[30,90,150,210,270,330,390,450,510,570].map((x,i)=>{
+        const drop=16+(i%3)*11;let s='';
+        for(let y=6;y<drop;y+=11)s+='<circle cx="'+x+'" cy="'+y+'" r="5.5" fill="'+(y%22<11?'#f59a0c':'#e9a800')+'"/>';
+        return s+'<path d="M'+(x-7)+' '+(drop+7)+'h14l-3 11h-8Z" fill="#b8862b"/>';}).join('')
+     +'<path d="M0 4C60 32 90 10 130 42 70 42 25 28 0 4Z" fill="#2f6b3a" opacity=".85"/>'
+     +'<path d="M600 4C540 32 510 10 470 42 530 42 575 28 600 4Z" fill="#2f6b3a" opacity=".85"/></g></svg>';
+    document.querySelectorAll('.invite,.schedule,.travel,.yours').forEach(sec=>{
+      const d=document.createElement('div');d.className='edge-art';d.setAttribute('aria-hidden','true');
+      d.innerHTML=garland;sec.prepend(d);});
+
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const cv=document.createElement('canvas');cv.id='petals';cv.setAttribute('aria-hidden','true');
+    document.body.append(cv);
+    const ctx=cv.getContext('2d');
+    let W,H;const DPR=Math.min(devicePixelRatio||1,2);let petals=[];
+    const colors=['rgba(199,44,74,.75)','rgba(232,120,150,.7)','rgba(248,180,150,.75)','rgba(168,18,42,.65)'];
+    function size(){const ow=W||innerWidth,oh=H||innerHeight;W=innerWidth;H=innerHeight;
+      cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+      petals.forEach(p=>{p.x*=W/ow;p.y*=H/oh;});}
+    function make(seed){return{x:Math.random()*W,y:seed?Math.random()*H:-30,
+      r:5+Math.random()*8,vy:.35+Math.random()*.75,sway:.4+Math.random()*1.1,
+      phase:Math.random()*6.28,rot:Math.random()*6.28,vr:(Math.random()-.5)*.02,
+      c:colors[Math.floor(Math.random()*colors.length)]};}
+    size();addEventListener('resize',size);
+    const N=W<600?12:18;for(let i=0;i<N;i++)petals.push(make(true));
+    let last=performance.now();
+    function tick(now){const dt=Math.min(50,now-last)/16.7;last=now;
+      ctx.clearRect(0,0,W,H);
+      petals.forEach((p,i)=>{p.y+=p.vy*dt;p.phase+=.012*dt;p.rot+=p.vr*dt;
+        const x=p.x+Math.sin(p.phase)*22*p.sway;
+        if(p.y>H+30){petals[i]=make(false);return;}
+        ctx.save();ctx.translate(x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.c;
+        ctx.beginPath();ctx.moveTo(0,-p.r);
+        ctx.bezierCurveTo(p.r*.9,-p.r*.4,p.r*.7,p.r*.8,0,p.r);
+        ctx.bezierCurveTo(-p.r*.7,p.r*.8,-p.r*.9,-p.r*.4,0,-p.r);
+        ctx.fill();ctx.restore();});
+      if(!document.hidden)requestAnimationFrame(tick);
+      else setTimeout(()=>{last=performance.now();requestAnimationFrame(tick);},400);}
+    requestAnimationFrame(tick);
+  }
+
   function installWeddingCover(){
    const cover=document.getElementById('cover'), photo=document.querySelector('.hero-photo img'), button=document.getElementById('open');
    if(!cover||!photo||!button||!cover.contains(button)||cover.dataset.fold)return;

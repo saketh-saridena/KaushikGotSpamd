@@ -253,6 +253,11 @@ applyCrimsonSkin();
     .home-art{align-self:center;justify-self:center;margin:6px auto 14px;width:min(560px,88vw);opacity:0;transform:translateY(14px);
      transition:opacity .7s ease,transform .7s ease}
     .home-art.is-shown{opacity:1;transform:none}
+    @media(min-width:701px){
+     .home-art{width:min(460px,100%)!important}
+     #welcome .hero-copy>*{max-width:100%}
+     #welcome .hero-names{text-align:center}
+    }
     @media(prefers-reduced-motion:reduce){.home-art{opacity:1;transform:none;transition:none}}
     .home-art img{display:block;margin-inline:auto;width:100%;height:auto;border-radius:18px;
      border:2px solid #d9a441;box-shadow:0 14px 34px rgba(74,6,19,.22)}

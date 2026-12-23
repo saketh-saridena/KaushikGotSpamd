@@ -215,7 +215,7 @@ applyCrimsonSkin();
     /* Laptop compressed to mobile-width column: same look everywhere */
     @media(min-width:701px){
      html{background:#e7d7bd}
-     body{max-width:560px;margin-inline:auto;position:relative;
+     body{max-width:560px;margin-left:auto!important;margin-right:auto!important;position:relative;overflow-x:hidden;
       box-shadow:0 0 70px rgba(74,6,19,.28)}
      .bar{left:50%;right:auto;width:560px;transform:translateX(-50%)}
      .bar-nav a:not(:last-child){display:none}
@@ -224,7 +224,7 @@ applyCrimsonSkin();
      #cover .leaf{top:0!important;bottom:0!important;left:0!important}
      #cover .leaf.right{left:50%!important;right:0!important}
      #cover #open.foldSeal{top:65%!important;width:240px!important}
-     #welcome .hero-names{font-size:58px!important}
+     #welcome .hero-names{font-size:43px!important;white-space:normal!important;max-width:100%}
      #welcome .hero-names span,#welcome .hero-names i{display:inline}
      .home-art{width:min(480px,88%)}
      .frame-decor.left,.frame-decor.right{width:64px}
@@ -241,6 +241,8 @@ applyCrimsonSkin();
       margin-inline:auto;text-align:center;align-items:center}
      #welcome::before{background-size:cover!important;background-position:center 32%!important}
      #welcome .storyToggle{right:26px}
+     #welcome{overflow:hidden}
+     #welcome .hero-copy{padding-inline:28px!important;box-sizing:border-box}
     }
     #welcome .btn{display:none!important}
     #welcome .hero-lead{font-size:1.3rem!important}

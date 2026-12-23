@@ -168,6 +168,26 @@ applyCrimsonSkin();
      mask-image:radial-gradient(ellipse 90% 85% at 50% 45%,#000 55%,transparent 100%)}
     @media(min-aspect-ratio:1/1){#welcome::before{background-size:auto 118%;background-position:center 42%}}
     #welcome .hero-copy{position:relative;z-index:1}
+
+    /* side decorations: marigold garlands, bells, banana leaves */
+    .side-decor{position:absolute;top:0;bottom:0;width:56px;z-index:1;pointer-events:none}
+    .side-decor.left{left:6px}.side-decor.right{right:6px;transform:scaleX(-1)}
+    .side-decor svg{width:100%;height:100%}
+    @media(max-width:700px){.side-decor{width:34px;opacity:.9}}
+    /* second page: names only, no photos */
+    .invite .twin-arch,.invite .family-of,.invite .family-parents{display:none!important}
+    .invite .family-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.9rem,4.5vw,2.8rem);color:#fff3dc}
+    /* scratch-card date */
+    .scratch-card{position:relative;margin:10px auto 4px;width:min(460px,88vw);border-radius:18px;
+     border:2px solid #d9a441;background:linear-gradient(160deg,#fff8ec,#fdeeda);
+     box-shadow:0 14px 34px rgba(74,6,19,.18);padding:20px 16px 14px;overflow:hidden}
+    .scratch-card .hero-when,.scratch-card .hero-count{margin:.15em 0}
+    .scratch-foil{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;border-radius:16px}
+    .scratch-card.is-revealed .scratch-foil{opacity:0;pointer-events:none;transition:opacity .6s ease}
+    .scratch-card .hero-count{opacity:0;transform:scale(.6)}
+    .scratch-card.is-revealed .hero-count{opacity:1;transform:scale(1);
+     transition:opacity .5s ease .15s,transform .55s cubic-bezier(.2,1.6,.4,1) .15s}
+    .confetti-bit{position:absolute;width:9px;height:13px;border-radius:60% 0 60% 0;pointer-events:none;z-index:3}
     #welcome .btn{display:none!important}
     #welcome .hero-lead{font-size:1.3rem!important}
     #welcome .hero-when{font-size:1.55rem!important;line-height:1.45!important}
@@ -202,6 +222,93 @@ applyCrimsonSkin();
       const skip=document.querySelector('.storyToggle');
       if(skip)skip.addEventListener('click',showArt);
       setTimeout(showArt,12000); // never leave it hidden
+    }
+
+
+    // Side garland decorations on the homepage (mobile + laptop).
+    const strand='<svg viewBox="0 0 56 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g>'
+      +[0,1].map(col=>{const x=16+col*24;let s='<path d="M'+x+' 0 V900" stroke="#2f6b3a" stroke-width="2" fill="none"/>';
+        for(let y=14;y<900;y+=34){const c=((y/34+col)%2<1)?'#f59a0c':'#e9a800';
+          s+='<circle cx="'+x+'" cy="'+y+'" r="9" fill="'+c+'"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="#c2410c"/>';
+          if(y%102<34)s+='<path d="M'+(x-8)+' '+(y+16)+'h16l-3.5 13h-9Z" fill="#b8862b"/>';}
+        return s;}).join('')
+      +'<path d="M4 60C26 30 44 34 54 18 44 48 24 62 4 60Z" fill="#2f6b3a" opacity=".85"/>'
+      +'<path d="M4 840C26 810 44 814 54 798 44 828 24 842 4 840Z" fill="#2f6b3a" opacity=".85"/></g></svg>';
+    const welcome=document.getElementById('welcome');
+    if(welcome){['left','right'].forEach(side=>{
+      const d=document.createElement('div');d.className='side-decor '+side;
+      d.setAttribute('aria-hidden','true');d.innerHTML=strand;welcome.append(d);});}
+
+    // Scratch-card date: scratch the foil to reveal date, countdown pops.
+    const when=document.querySelector('#welcome .hero-when');
+    const count=document.querySelector('#welcome .hero-count');
+    if(when&&count&&!document.querySelector('.scratch-card')){
+      const card=document.createElement('div');card.className='scratch-card';
+      when.before(card);card.append(when,count);
+      const foil=document.createElement('canvas');foil.className='scratch-foil';
+      foil.setAttribute('role','button');foil.setAttribute('tabindex','0');
+      foil.setAttribute('aria-label','Scratch to reveal the wedding date');
+      card.append(foil);
+      const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let revealed=false;
+      function confetti(){
+        const colors=['#8e1230','#c2410c','#f59a0c','#e9a800','#e87896','#2f6b3a'];
+        for(let i=0;i<70;i++){
+          const bit=document.createElement('span');bit.className='confetti-bit';
+          bit.style.background=colors[i%colors.length];
+          bit.style.left='50%';bit.style.top='55%';card.append(bit);
+          const ang=Math.random()*Math.PI*2,dist=90+Math.random()*220;
+          bit.animate([
+            {transform:'translate(0,0) rotate(0deg)',opacity:1},
+            {transform:'translate('+(Math.cos(ang)*dist)+'px,'+(Math.sin(ang)*dist*.7+120)+'px) rotate('+(Math.random()*540-270)+'deg)',opacity:0}
+          ],{duration:1100+Math.random()*700,easing:'cubic-bezier(.2,.8,.4,1)'}).onfinish=()=>bit.remove();
+        }
+      }
+      function reveal(){
+        if(revealed)return;revealed=true;
+        card.classList.add('is-revealed');
+        if(!reduced)confetti();
+      }
+      function paint(){
+        const r=card.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+        foil.width=r.width*dpr;foil.height=r.height*dpr;
+        const ctx=foil.getContext('2d');ctx.scale(dpr,dpr);
+        const g=ctx.createLinearGradient(0,0,r.width,r.height);
+        g.addColorStop(0,'#7d1024');g.addColorStop(.55,'#a30b28');g.addColorStop(1,'#5e0817');
+        ctx.fillStyle=g;ctx.fillRect(0,0,r.width,r.height);
+        ctx.fillStyle='rgba(217,164,65,.5)';
+        for(let x=14;x<r.width;x+=34)for(let y=14;y<r.height;y+=34){
+          ctx.beginPath();ctx.arc(x,y,3,0,6.29);ctx.fill();}
+        ctx.fillStyle='#fff3dc';ctx.textAlign='center';
+        ctx.font='600 26px "Cormorant Garamond",Georgia,serif';
+        ctx.fillText('Scratch to reveal',r.width/2,r.height/2-4);
+        ctx.font='italic 16px Georgia,serif';ctx.fillStyle='#f3d9a4';
+        ctx.fillText('our wedding date',r.width/2,r.height/2+24);
+        foil._ctx=ctx;
+      }
+      requestAnimationFrame(paint);
+      let scratching=false,last=null,moves=0;
+      function scratch(e){
+        const r=foil.getBoundingClientRect();
+        const x=e.clientX-r.left,y=e.clientY-r.top,ctx=foil._ctx;
+        if(!ctx)return;
+        ctx.globalCompositeOperation='destination-out';
+        ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=44;
+        ctx.beginPath();
+        if(last){ctx.moveTo(last.x,last.y);ctx.lineTo(x,y);}else ctx.moveTo(x,y),ctx.lineTo(x+.1,y+.1);
+        ctx.stroke();last={x,y};
+        if(++moves%14===0){
+          const w=foil.width,h=foil.height;
+          const data=ctx.getImageData(0,0,w,h).data;let clear=0,total=0;
+          for(let i=3;i<data.length;i+=64){total++;if(data[i]<40)clear++;}
+          if(clear/total>.42)reveal();
+        }
+      }
+      foil.addEventListener('pointerdown',e=>{scratching=true;last=null;foil.setPointerCapture(e.pointerId);scratch(e);});
+      foil.addEventListener('pointermove',e=>{if(scratching)scratch(e);});
+      ['pointerup','pointercancel'].forEach(ev=>foil.addEventListener(ev,()=>{scratching=false;last=null;}));
+      foil.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal();}});
+      if(reduced)reveal();
     }
 
     const EVENT_DETAILS={

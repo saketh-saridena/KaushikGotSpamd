@@ -296,6 +296,16 @@ applyCrimsonSkin();
       const skip=document.querySelector('.storyToggle');
       if(skip)skip.addEventListener('click',showArt);
       setTimeout(showArt,12000); // never leave it hidden
+      // Strict top-to-bottom: art only once Kaushik is visible
+      homeArt.classList.remove('is-shown');
+      const nameEls=names?[...names.children]:[];
+      const lastName=nameEls[nameEls.length-1];
+      const artTimer=setInterval(()=>{
+        if(!lastName||lastName.style.visibility==='visible'){
+          clearInterval(artTimer);setTimeout(showArt,lastName?700:0);
+        }
+      },120);
+      setTimeout(()=>clearInterval(artTimer),15000);
     }
 
 
@@ -330,6 +340,8 @@ applyCrimsonSkin();
       boxes.innerHTML=['Days','Hours','Minutes','Seconds'].map(u=>
         '<div class="count-box"><b>00</b><span>'+u+'</span></div>').join('');
       card.after(boxes);
+      const inviteTitle=document.querySelector('.invite .invite-title');
+      if(inviteTitle)boxes.after(inviteTitle);
       const target=new Date('2027-03-14T11:25:00-05:00').getTime();
       const nums=boxes.querySelectorAll('b');
       function tickCount(){
@@ -413,8 +425,14 @@ applyCrimsonSkin();
     if(tag&&!document.querySelector('.home-place')){
       const place=document.createElement('p');place.className='home-place';
       place.textContent='Dallas, TX';
-      place.style.cssText='font-family:Cormorant Garamond,Georgia,serif;font-size:1.45rem;letter-spacing:.14em;color:#8e1230;margin:.1em 0 .4em;text-transform:uppercase';
+      place.style.cssText='opacity:0;transition:opacity .6s ease;font-family:Cormorant Garamond,Georgia,serif;font-size:1.45rem;letter-spacing:.14em;color:#8e1230;margin:.1em 0 .4em;text-transform:uppercase';
       tag.after(place);
+      const placeTimer=setInterval(()=>{
+        if(tag.style.visibility==='visible'||getComputedStyle(tag).visibility==='visible'&&document.getElementById('cover')?.classList.contains('is-gone')){
+          clearInterval(placeTimer);setTimeout(()=>place.style.opacity='1',500);
+        }
+      },150);
+      setTimeout(()=>{clearInterval(placeTimer);place.style.opacity='1'},15000);
     }
     const EVENT_DETAILS={
       pellikuthuru:{name:'Pellikuthuru',when:'Thursday, March 11, 2027',time:'8:00 AM – 1:00 PM',where:'Venue to be announced',attire:'To be announced',tag:'Spandana becomes the bride.'},

@@ -106,6 +106,56 @@
   }
 
   /* The guest copy saves real RSVPs. A personal link (?i=...) shows that party's own events. */
+  function installWeddingCover(){
+   const cover=document.getElementById('cover'), photo=document.querySelector('.hero-photo img'), button=document.getElementById('open');
+   if(!cover||!photo||!button||!cover.contains(button)||cover.dataset.fold)return;
+   const style=document.createElement('style');
+   style.textContent=`
+   #cover[data-fold]{position:fixed;inset:0;overflow:hidden;display:grid;place-items:center;padding:0;margin:0;background:transparent;z-index:60;transition:opacity .24s 1.27s;visibility:visible;perspective:150vw}
+   #cover[data-fold]::before,#cover[data-fold]::after{content:none}
+   #cover[data-fold].is-open{opacity:0;pointer-events:none}
+   #cover[data-fold].is-gone{display:none}
+   #cover .leaf{position:absolute;inset:0 50% 0 0;background:#472713;overflow:hidden;transform-origin:left center;transition:transform 1.22s .21s cubic-bezier(.55,.03,.19,1);box-shadow:0 0 25px #30170f88}
+   #cover .leaf.right{left:50%;right:0;transform-origin:right center}
+   #cover .leaf img{position:absolute;top:0;left:0;width:200%;height:100%;max-width:none;object-fit:cover;object-position:40% 39%}
+   #cover .right img{left:-100%}
+   #cover .leaf:after{content:'';position:absolute;inset:0;background:linear-gradient(#26100644,transparent 35%,#32140522 50%,#290d0570),linear-gradient(90deg,transparent 95%,#471b0940);border-right:2px solid #ffefbee6;box-shadow:inset -4px 0 #9d6b31,inset -5px 0 #ffe4ab}
+   #cover .right:after{transform:scaleX(-1)}
+   #cover .leaf:before{content:'';position:absolute;inset:13px 6px 13px 13px;border:1px solid #ffe4adbf;border-radius:44px 0 0 44px;z-index:2}
+   #cover .right:before{inset:13px 13px 13px 6px;border-radius:0 44px 44px 0}
+   #cover .sprig{position:absolute;z-index:3;width:min(44vw,28vh,245px);height:auto;left:10px;top:10px;filter:drop-shadow(0 1px 2px #532b17)}
+   #cover .sprig.low{top:auto;bottom:10px;transform:scaleY(-1)}
+   #cover .right .sprig{left:auto;right:10px;scale:-1 1}
+   #cover.is-open .leaf{transform:rotateY(-88deg)}
+   #cover.is-open .right{transform:rotateY(88deg)}
+   #cover #open.foldSeal{all:unset;position:absolute;left:50%;top:65%;width:min(55vw,30vh,255px);aspect-ratio:220/156;display:grid;place-items:center;cursor:pointer;transform:translate(-50%,-50%);filter:drop-shadow(0 6px 9px #33170677);transition:opacity .32s,transform .42s}
+   #cover #open.foldSeal:focus-visible{outline:3px solid ivory;outline-offset:4px;border-radius:44%}
+   #cover #open.foldSeal:is(:before,:after){content:none}
+   #cover .foldSeal svg{width:100%;height:auto;display:block;overflow:visible}
+   #cover.is-open #open.foldSeal{opacity:0;transform:translate(-50%,-50%) scale(1.16)}
+   @media(prefers-reduced-motion:reduce){#cover[data-fold],#cover .leaf,#cover #open.foldSeal{transition:none}}
+   `;
+   const stems=Array.from({length:7},(_,i)=>`<g transform="translate(${23+i*19} ${37-16*Math.sin(i*.45)}) rotate(${-30+i*6})"><path d="M0 0 Q4 -13 17 -10 Q12 1 0 0 M0 0 Q10 0 13 12 Q2 11 0 0" fill="#fbe6b3" fill-opacity=".74"/></g>`).join('');
+   const branch=`<path d="M9 65Q42 -4 153 32Q172 37 177 19" fill="none"/>${stems}<circle cx="177" cy="19" r="3"/>`;
+   const sprig=`<svg aria-hidden="true" viewBox="0 0 186 186" stroke="#ffedbe" stroke-width="1" fill="#ffe0a0">${branch}<g transform="matrix(0 1 1 0 0 0)">${branch}</g><g transform="translate(27 27)">${Array.from({length:8},(_,i)=>`<ellipse rx="3" ry="8" cy="-9" transform="rotate(${45*i})"/>`).join('')}<circle r="5" fill="#ab7133"/></g></svg>`;
+   const halves=['left','right'].map(side=>{
+   const panel=document.createElement('div');panel.className='leaf '+side;panel.setAttribute('aria-hidden','true');
+   const img=new Image();img.src=photo.currentSrc||photo.src;img.alt='';panel.append(img);
+   for(const pos of ['high','low'])panel.insertAdjacentHTML('beforeend',sprig.replace('<svg ', '<svg class="sprig '+pos+'" '));
+   return panel});
+   const contour='M110 3 C127 17 152 8 166 25 Q178 41 195 42 Q197 65 217 78 Q197 91 195 114 Q178 115 166 131 C152 148 127 139 110 153 C93 139 68 148 54 131 Q42 115 25 114 Q23 91 3 78 Q23 65 25 42 Q42 41 54 25 C68 8 93 17 110 3Z';
+   button.className='foldSeal';button.removeAttribute('autofocus');if(document.activeElement===button)button.blur();button.setAttribute('aria-label','Open the invitation. Music will play unless muted.');
+   button.innerHTML=`<svg aria-hidden="true" viewBox="0 0 220 156"><defs><radialGradient id="foldPearl"><stop stop-color="#fffef8"/><stop offset=".85" stop-color="#fff5df"/><stop offset="1" stop-color="#ecd1a3"/></radialGradient></defs>
+   <path d="${contour}" fill="url(#foldPearl)" stroke="#ffebbb" stroke-width="4"/>
+   <path d="${contour}" fill="none" stroke="#906029" stroke-width="1.4"/>
+   <path d="${contour}" transform="translate(6.6 4.68) scale(.94)" fill="none" stroke="#bf8c46"/>
+   <g text-anchor="middle" fill="#672d20"><text x="110" y="68" font-family="Georgia,serif" font-size="34" font-style="italic">S<tspan font-size="21"> &amp; </tspan>K</text>
+   <path d="M64 80H102M118 80H156M106 80l4 -4 4 4 -4 4Z" stroke="#bf8c46" fill="#bf8c46"/>
+   <text x="111" y="102" font-family="Georgia,serif" font-size="12" letter-spacing="2">TAP TO OPEN</text>
+   <text x="110" y="121" font-family="Georgia,serif" font-size="10" fill="#805335">&#9834; With music</text></g></svg>`;
+   document.head.append(style);cover.dataset.fold='yes';cover.replaceChildren(...halves,button);
+  }
+
   async function openGuest() {
     $('signin').hidden = true;
     $('home').hidden = true;
@@ -115,6 +165,7 @@
       const html = await res.text();
       document.open();
       document.write(html);
+      try { installWeddingCover(); } catch (err) { console.warn("Using original invitation cover", err); }
       document.close();
     } catch {
       say('The invitation could not open. Check your connection and refresh the page.');

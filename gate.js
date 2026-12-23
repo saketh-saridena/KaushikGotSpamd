@@ -240,6 +240,7 @@ applyCrimsonSkin();
      #welcome .hero-copy{grid-column:1!important;width:100%;max-width:100%;
       margin-inline:auto;text-align:center;align-items:center}
      #welcome::before{background-size:cover!important;background-position:center 32%!important}
+     #welcome .storyToggle{right:26px}
     }
     #welcome .btn{display:none!important}
     #welcome .hero-lead{font-size:1.3rem!important}

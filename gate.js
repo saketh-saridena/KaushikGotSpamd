@@ -288,7 +288,7 @@ applyCrimsonSkin();
     if(matchMedia('(prefers-reduced-motion: reduce)').matches)showArt();
     else{
       const cover=document.getElementById('cover');
-      const afterNames=()=>setTimeout(showArt,800+350+620+950+480+950);
+      const afterNames=()=>{}; /* art waits for Kaushik visibility below */
       if(!cover||cover.classList.contains('is-gone'))afterNames();
       else new MutationObserver((_,mo)=>{
         if(cover.classList.contains('is-gone')){mo.disconnect();afterNames();}
@@ -302,7 +302,7 @@ applyCrimsonSkin();
       const lastName=nameEls[nameEls.length-1];
       const artTimer=setInterval(()=>{
         if(!lastName||lastName.style.visibility==='visible'){
-          clearInterval(artTimer);setTimeout(showArt,lastName?700:0);
+          clearInterval(artTimer);setTimeout(showArt,lastName?1150:0);
         }
       },120);
       setTimeout(()=>clearInterval(artTimer),15000);

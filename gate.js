@@ -235,6 +235,11 @@ applyCrimsonSkin();
      .event-copy{justify-self:stretch;max-width:none;padding-inline:var(--gutter)}
      .twins{grid-template-columns:1fr!important}
      .days{grid-template-columns:1fr!important}
+
+     #welcome.hero{grid-template-columns:1fr!important}
+     #welcome .hero-copy{grid-column:1!important;width:100%;max-width:100%;
+      margin-inline:auto;text-align:center;align-items:center}
+     #welcome::before{background-size:cover!important;background-position:center 32%!important}
     }
     #welcome .btn{display:none!important}
     #welcome .hero-lead{font-size:1.3rem!important}

@@ -467,6 +467,9 @@ applyCrimsonSkin();
     .event-details b{font-weight:650}
     .event-details small{display:block;color:#66564a;font-size:.98rem;margin-top:1px}
     .event .rsvp{text-align:left}
+    .invite .invite-title{font-size:clamp(2rem,7vw,2.7rem)!important;line-height:1.15;margin:.5em auto .3em;max-width:12ch}
+    .count-boxes{max-height:0;overflow:hidden;opacity:0;margin-top:0!important;transition:max-height .5s ease,opacity .5s ease,margin .5s ease}
+    .count-boxes.is-shown{max-height:140px;opacity:1;margin-top:22px!important}
     .family-banner{text-align:center;font-family:Cormorant Garamond,Georgia,serif;font-size:1.25rem;color:#8e1230;margin:.6em auto .2em}
     .family-banner b{font-weight:650}
     .event-food{text-align:left;font-style:italic;font-weight:300;color:#8a7466;font-size:1.02rem;margin:10px 0 2px 38px}

@@ -270,7 +270,7 @@ applyCrimsonSkin();
     .count-box span{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#8a6a3b}
     @media(max-width:560px){.count-box{width:62px}.count-boxes{gap:8px}}
 
-    .bar-nav a.events-nav{display:inline!important}
+    .bar-nav a.events-nav,.bar-nav a.rsvp-nav{display:inline!important}
     .floral-margins{display:none!important}
     .event h2{font-family:Cormorant Garamond,Georgia,serif!important;font-size:clamp(2.1rem,7vw,2.7rem)!important;color:#8e1230!important;font-weight:600!important}
     .event .event-when{letter-spacing:.18em!important;text-transform:uppercase!important;font-size:.78rem!important;color:#b98a2f!important;font-weight:600!important}

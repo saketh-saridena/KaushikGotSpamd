@@ -590,7 +590,7 @@ applyCrimsonSkin();
     }
     document.addEventListener('guest-family',showFamilyName);
     showFamilyName();
-const addEventsNav=()=>{if(document.querySelector('.events-nav'))return;const yours=document.querySelector('a[href="#yours"]');if(!yours)return;const a=document.createElement('a');a.className='events-nav';a.href='#schedule';a.textContent='Events';a.style.cssText='margin-right:16px;color:#8e1230;font-weight:600;text-decoration:none';yours.parentNode.insertBefore(a,yours);};addEventsNav();[800,2000,4000].forEach(ms=>setTimeout(addEventsNav,ms));
+const addEventsNav=()=>{if(document.querySelector('.events-nav'))return true;const yours=[...document.querySelectorAll('a')].find(e=>/Your RSVPs/.test(e.textContent));if(!yours)return false;const a=document.createElement('a');a.className='events-nav';a.href='#schedule';a.textContent='Events';a.style.cssText='margin-right:16px;color:#8e1230;font-weight:600;text-decoration:none';yours.parentNode.insertBefore(a,yours);return true;};const navTimer=setInterval(()=>{if(addEventsNav())clearInterval(navTimer);},700);setTimeout(()=>clearInterval(navTimer),20000);
     dressEventPages();fixScheduleTimes();
     function insertGallery(){if(!document.getElementById('gallery')){
       const wed=document.getElementById('wedding');

@@ -302,6 +302,7 @@ applyCrimsonSkin();
     #travel>*:not(.floral-margins),#yours>*:not(.floral-margins){position:relative;z-index:1}
     #yours,#yours h2,#yours p,#yours li,#yours span,#yours b,#yours small{color:#3a1a12!important}
     #yours h2{color:#8e1230!important}
+    #travel .edge-art,#yours .edge-art{display:none!important}
     #yours a,#yours em,#yours i,#yours strong,#yours div{color:#7a4a1f!important}
     #welcome .hero-copy{background:transparent!important}
     @media(min-width:701px){
@@ -544,17 +545,6 @@ applyCrimsonSkin();
     dressEventPages();fixScheduleTimes();
     [800,1800,3200,5500].forEach(ms=>setTimeout(fixScheduleTimes,ms));
     [800,1800,3200,5500].forEach(ms=>setTimeout(dressEventPages,ms));
-
-    const garland='<svg viewBox="0 0 600 60" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g>'
-     +[30,90,150,210,270,330,390,450,510,570].map((x,i)=>{
-        const drop=16+(i%3)*11;let s='';
-        for(let y=6;y<drop;y+=11)s+='<circle cx="'+x+'" cy="'+y+'" r="5.5" fill="'+(y%22<11?'#f59a0c':'#e9a800')+'"/>';
-        return s+'<path d="M'+(x-7)+' '+(drop+7)+'h14l-3 11h-8Z" fill="#b8862b"/>';}).join('')
-     +'<path d="M0 4C60 32 90 10 130 42 70 42 25 28 0 4Z" fill="#2f6b3a" opacity=".85"/>'
-     +'<path d="M600 4C540 32 510 10 470 42 530 42 575 28 600 4Z" fill="#2f6b3a" opacity=".85"/></g></svg>';
-    document.querySelectorAll('.travel,.yours').forEach(sec=>{
-      const d=document.createElement('div');d.className='edge-art';d.setAttribute('aria-hidden','true');
-      d.innerHTML=garland;sec.prepend(d);});
 
     if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const cv=document.createElement('canvas');cv.id='petals';cv.setAttribute('aria-hidden','true');

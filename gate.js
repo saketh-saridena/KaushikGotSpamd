@@ -276,7 +276,9 @@ applyCrimsonSkin();
     form.rsvp .choices label,form.rsvp .choice{border:1.5px solid #b98a2f!important;border-radius:999px!important;background:transparent!important;color:#6d0f24!important;padding:12px 16px!important;transition:all .25s!important;cursor:pointer}
     form.rsvp .choices label:hover,form.rsvp .choice:hover{background:#b98a2f!important;color:#fff!important;transform:translateY(-2px)}
     form.rsvp .choices label:has(input:checked),form.rsvp .choice:has(input:checked){background:#8e1230!important;color:#fff!important;border-color:#8e1230!important}
-    @media(min-width:700px){.bar{max-width:560px!important;margin:0 auto!important;left:0!important;right:0!important}.bar-nav{flex-wrap:nowrap!important;gap:14px!important}.bar-nav a{white-space:nowrap!important;font-size:.95rem!important}}
+    form.rsvp .choice *{background:transparent!important;color:inherit!important;border:0!important;box-shadow:none!important}
+    form.rsvp .choices{display:flex!important;gap:10px!important}form.rsvp .choice{flex:1!important;text-align:center!important}
+    @media(min-width:700px){.bar{width:min(560px,100%)!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important}.bar-nav{flex-wrap:nowrap!important;gap:14px!important}.bar-nav a{white-space:nowrap!important;font-size:.95rem!important}}
     .fun-about{display:none!important}
     form.rsvp .fun{display:block!important;margin-top:14px;text-align:left}
     /* Laptop compressed to mobile-width column: same look everywhere */

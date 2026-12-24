@@ -138,6 +138,7 @@
       window.__guestNameCapture=true;
       const origFetch=window.fetch.bind(window);
       window.fetch=async(...args)=>{
+        try{const u=String(args[0]&&args[0].url||args[0]||'');if(u.includes('guest_save_rsvp')&&args[1]&&args[1].body){const b=JSON.parse(args[1].body);if(b.p_event==='sangeet'){b.p_veg=window.__vegCount||0;b.p_nonveg=window.__nonvegCount||0;args[1]={...args[1],body:JSON.stringify(b)};}}}catch(e){}
         const res=await origFetch(...args);
         try{
           const url=String(args[0]&&args[0].url||args[0]||'');
@@ -595,6 +596,7 @@ applyCrimsonSkin();
     }
     document.addEventListener('guest-family',showFamilyName);
     showFamilyName();
+const addFood=()=>{const sec=document.getElementById('sangeet');if(!sec||sec.querySelector('.food-split'))return;const form=sec.querySelector('form.rsvp');if(!form)return;const d=document.createElement('div');d.className='food-split';d.style.cssText='margin:14px 0;text-align:left';d.innerHTML='<p style="margin:0 0 8px;font-weight:600">Dinner preference</p>'+['Veg','Non-veg'].map((l,i)=>'<div style="display:flex;justify-content:space-between;align-items:center;margin:6px 0"><span>'+l+'</span><span><button type="button" data-f="'+i+'" data-d="-1" style="width:34px;height:34px;border-radius:50%">−</button> <b id="food-'+i+'">0</b> <button type="button" data-f="'+i+'" data-d="1" style="width:34px;height:34px;border-radius:50%">+</button></span></div>').join('');const fun=form.querySelector('.fun');form.insertBefore(d,fun||null);window.__vegCount=0;window.__nonvegCount=0;d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.f,delta=+b.dataset.d;if(i===0)window.__vegCount=Math.max(0,window.__vegCount+delta);else window.__nonvegCount=Math.max(0,window.__nonvegCount+delta);document.getElementById('food-0').textContent=window.__vegCount;document.getElementById('food-1').textContent=window.__nonvegCount;});};const foodTimer=setInterval(addFood,800);setTimeout(()=>clearInterval(foodTimer),20000);
 const fixFun=()=>{document.querySelectorAll('.fun-q').forEach(e=>{if(e.textContent!=='Add any notes to us')e.textContent='Add any notes to us';});document.querySelectorAll('.fun textarea').forEach(e=>e.placeholder='Anything we should know?');};const funTimer=setInterval(fixFun,800);setTimeout(()=>clearInterval(funTimer),20000);
 const addEventsNav=()=>{if(document.querySelector('.events-nav'))return true;const yours=[...document.querySelectorAll('a')].find(e=>/Your RSVPs/.test(e.textContent));if(!yours)return false;const a=document.createElement('a');a.className='events-nav';a.href='#schedule';a.textContent='Events';a.style.cssText='margin-right:16px;color:#8e1230;font-weight:600;text-decoration:none';yours.parentNode.insertBefore(a,yours);return true;};const navTimer=setInterval(()=>{if(addEventsNav())clearInterval(navTimer);},700);setTimeout(()=>clearInterval(navTimer),20000);
     dressEventPages();fixScheduleTimes();

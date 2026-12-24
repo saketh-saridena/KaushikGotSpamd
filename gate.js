@@ -107,8 +107,14 @@
   }
 
   /* The guest copy saves real RSVPs. A personal link (?i=...) shows that party's own events. */
+  const haldiArt = 'floral/haldi.webp';
+  const haldiAlt = 'Spandana and Kaushik sharing a playful moment at their Haldi ceremony';
+
   // Prevent a flash of the legacy envelope while the invitation loads.
   function withCoverStyle(html) {
+    // Replace the embedded photo before the guest template renders any events.
+    html = html.replace(/"event-haldi"\s*:\s*"[^"]*"/, '"event-haldi":"' + haldiArt + '"')
+      .replace('Hands grinding fresh turmeric on a stone', haldiAlt);
     return html.replace(/(<button id="open"[^>]*?) autofocus/, '$1').replace('<head>',`<head><style>
       #cover:not([data-fold]){background:#930b21}
       #cover:not([data-fold])::before{content:none}
@@ -439,6 +445,7 @@ applyCrimsonSkin();
         events.innerHTML=Object.keys(EVENT_DETAILS).map(id=>{
           const d=EVENT_DETAILS[id];
           return '<section id="'+id+'" class="event" data-track="'+id+'">'
+            +(id==='haldi' ? '<figure class="event-photo"><img src="'+haldiArt+'" alt="'+haldiAlt+'" loading="lazy"></figure>' : '')
             +'<div class="event-copy"><p class="event-when">'+d.when+'</p>'
             +'<h2>'+d.name+'</h2><p class="tagline">'+d.tag+'</p>'
             +'<dl class="facts">'+factsFor(d)+'</dl>'
@@ -455,6 +462,10 @@ applyCrimsonSkin();
     const evStyle=document.createElement('style');
     evStyle.textContent=`
     .event{overflow:hidden}
+    /* Show the full illustration without the portrait photo's vertical scroll crop. */
+    #haldi .event-photo{aspect-ratio:3 / 2;height:auto;border-radius:18px;background:#fff3cf;
+     box-shadow:0 0 0 2px #d9a441,0 12px 28px rgba(96,52,12,.16)}
+    #haldi .event-photo img{inset:0;height:100%;object-fit:contain;transform:none!important;will-change:auto}
     .event-copy{text-align:center;max-width:470px;margin-inline:auto;position:relative;z-index:1}
     .event .event-when{text-align:center;color:#a8741a;font-weight:600;letter-spacing:.04em}
     .event h2{font-size:clamp(1.9rem,6.8vw,2.45rem)!important;line-height:1.08;text-align:center;

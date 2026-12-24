@@ -198,6 +198,9 @@ applyCrimsonSkin();
      background:linear-gradient(180deg,var(--tint,#fff8ec),#fff8ec)}
     #pellikuthuru{--tint:#fdeef2}#mehendi{--tint:#eef6e4}#haldi{--tint:#fff3cf}
     #sangeet{--tint:#f4ecf8}#wedding{--tint:#fdeadd}
+    .twins{font-family:Georgia,serif}
+    .twins .twin>*:not(:first-child){font-weight:400!important;font-size:.92rem!important;opacity:.85}
+    .twins .twin>*:first-child{font-weight:600!important}
     .event h2{color:#8e1230}
     .rsvp{border:1px solid rgba(184,134,43,.5);border-radius:14px}
     .save{background:#6d0a1c;border-radius:999px}.save:hover{background:#8e1230}

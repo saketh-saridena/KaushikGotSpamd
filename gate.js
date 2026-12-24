@@ -296,6 +296,10 @@ applyCrimsonSkin();
     #welcome::before{display:block!important;opacity:.22!important}
     @media(min-width:701px){.home-art{width:min(400px,78%)!important}}
     #welcome{background:#fff8ec!important}
+    #travel{background:linear-gradient(180deg,#fdf3e3,#fdeadd)!important}
+    #yours{background:linear-gradient(180deg,#fdeef2,#fff8ec)!important}
+    #travel .floral-margins,#yours .floral-margins{opacity:.4}
+    #travel>*:not(.floral-margins),#yours>*:not(.floral-margins){position:relative;z-index:1}
     #welcome .hero-copy{background:transparent!important}
     @media(min-width:701px){
      .home-art{width:min(460px,100%)!important}
@@ -309,7 +313,7 @@ applyCrimsonSkin();
     document.head.append(style);
 
     // Transparent botanical margins leave the page background and layout intact.
-    document.querySelectorAll('#welcome,#invitation,#schedule').forEach(section=>{
+    document.querySelectorAll('#welcome,#invitation,#schedule,#travel,#yours').forEach(section=>{
       const sides=document.createElement('div');
       sides.className='floral-margins';
       sides.setAttribute('aria-hidden','true');

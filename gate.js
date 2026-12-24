@@ -265,6 +265,8 @@ applyCrimsonSkin();
     @media(max-width:560px){.count-box{width:62px}.count-boxes{gap:8px}}
 
     .bar-nav a.events-nav{display:inline!important}
+    .event .floral-margins{display:none!important}
+    .fun-about{display:none!important}
     /* Laptop compressed to mobile-width column: same look everywhere */
     @media(min-width:701px){
      html{background:#e7d7bd}
@@ -483,7 +485,7 @@ applyCrimsonSkin();
     evStyle.textContent=`
     .event{overflow:hidden}
     /* Show the full illustration without the portrait photo's vertical scroll crop. */
-    #wedding .event-photo{order:-1!important;display:block!important;width:min(460px,calc(100% - 32px))!important;aspect-ratio:4 / 5;height:auto!important;min-height:280px;margin:0 auto 10px;position:relative;overflow:hidden;border-radius:18px;box-shadow:0 0 0 2px #d9a441,0 12px 28px rgba(96,52,12,.16)}
+    #wedding .event-photo{order:-1!important;display:block!important;width:min(330px,calc(100% - 72px))!important;aspect-ratio:4 / 5;height:auto!important;min-height:280px;margin:0 auto 10px;position:relative;overflow:hidden;border-radius:18px;box-shadow:0 0 0 2px #d9a441,0 12px 28px rgba(96,52,12,.16)}
     #wedding .event-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1!important;visibility:visible!important;transform:none!important}
     #welcome .storyToggle{top:calc(var(--bar-h,64px) + 8px)!important;right:10px!important;font-size:12px!important;padding:6px 10px!important}
     #welcome .hero-lead{margin-top:44px!important}
@@ -514,14 +516,14 @@ applyCrimsonSkin();
     #invitation .scratch-card{margin-top:22px!important}
     .home-art{width:min(360px,78vw)!important}
     .home-art img{aspect-ratio:4 / 5;object-fit:cover}
-    #sangeet .event-photo{order:-1!important;display:block!important;width:min(460px,calc(100% - 32px))!important;aspect-ratio:4 / 5;height:auto!important;min-height:280px;margin:0 auto 10px;position:relative;overflow:hidden;border-radius:18px;box-shadow:0 0 0 2px #d9a441,0 12px 28px rgba(96,52,12,.16)}
+    #sangeet .event-photo{order:-1!important;display:block!important;width:min(330px,calc(100% - 72px))!important;aspect-ratio:4 / 5;height:auto!important;min-height:280px;margin:0 auto 10px;position:relative;overflow:hidden;border-radius:18px;box-shadow:0 0 0 2px #d9a441,0 12px 28px rgba(96,52,12,.16)}
     #sangeet .event-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1!important;visibility:visible!important;transform:none!important}
-    #mehendi .event-photo{order:-1!important;display:block!important;width:min(460px,calc(100% - 32px))!important;aspect-ratio:4 / 5;height:auto!important;min-height:280px;margin:0 auto 10px;position:relative;overflow:hidden;border-radius:18px;box-shadow:0 0 0 2px #d9a441,0 12px 28px rgba(96,52,12,.16)}
+    #mehendi .event-photo{order:-1!important;display:block!important;width:min(330px,calc(100% - 72px))!important;aspect-ratio:4 / 5;height:auto!important;min-height:280px;margin:0 auto 10px;position:relative;overflow:hidden;border-radius:18px;box-shadow:0 0 0 2px #d9a441,0 12px 28px rgba(96,52,12,.16)}
     #mehendi .event-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1!important;visibility:visible!important;transform:none!important}
-    #pellikuthuru .event-photo{order:-1!important;display:block!important;width:min(460px,calc(100% - 32px))!important;aspect-ratio:4 / 5;height:auto!important;min-height:280px;margin:0 auto 10px;position:relative;overflow:hidden;border-radius:18px;box-shadow:0 0 0 2px #d9a441,0 12px 28px rgba(96,52,12,.16)}
+    #pellikuthuru .event-photo{order:-1!important;display:block!important;width:min(330px,calc(100% - 72px))!important;aspect-ratio:4 / 5;height:auto!important;min-height:280px;margin:0 auto 10px;position:relative;overflow:hidden;border-radius:18px;box-shadow:0 0 0 2px #d9a441,0 12px 28px rgba(96,52,12,.16)}
     #pellikuthuru .event-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1!important;visibility:visible!important;transform:none!important}
     #pellikuthuru h2{font-size:clamp(1.55rem,5.6vw,2rem)!important;white-space:normal}
-    #haldi .event-photo{order:-1!important;display:block!important;width:min(460px,calc(100% - 32px))!important;aspect-ratio:1 / 1;height:auto!important;min-height:280px;margin:0 auto 10px;position:relative;overflow:hidden;border-radius:18px;background:#fff3cf;
+    #haldi .event-photo{order:-1!important;display:block!important;width:min(330px,calc(100% - 72px))!important;aspect-ratio:1 / 1;height:auto!important;min-height:280px;margin:0 auto 10px;position:relative;overflow:hidden;border-radius:18px;background:#fff3cf;
      box-shadow:0 0 0 2px #d9a441,0 12px 28px rgba(96,52,12,.16)}
     #haldi .event-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1!important;visibility:visible!important;transform:none!important;will-change:auto}
     .event-copy{text-align:center;max-width:470px;margin-inline:auto;position:relative;z-index:1}
@@ -592,6 +594,7 @@ applyCrimsonSkin();
     }
     document.addEventListener('guest-family',showFamilyName);
     showFamilyName();
+const fixFun=()=>{document.querySelectorAll('.fun-q').forEach(e=>{if(e.textContent!=='Add any notes to us')e.textContent='Add any notes to us';});document.querySelectorAll('.fun textarea').forEach(e=>e.placeholder='Anything we should know?');};const funTimer=setInterval(fixFun,800);setTimeout(()=>clearInterval(funTimer),20000);
 const addEventsNav=()=>{if(document.querySelector('.events-nav'))return true;const yours=[...document.querySelectorAll('a')].find(e=>/Your RSVPs/.test(e.textContent));if(!yours)return false;const a=document.createElement('a');a.className='events-nav';a.href='#schedule';a.textContent='Events';a.style.cssText='margin-right:16px;color:#8e1230;font-weight:600;text-decoration:none';yours.parentNode.insertBefore(a,yours);return true;};const navTimer=setInterval(()=>{if(addEventsNav())clearInterval(navTimer);},700);setTimeout(()=>clearInterval(navTimer),20000);
     dressEventPages();fixScheduleTimes();
     function insertGallery(){if(!document.getElementById('gallery')){

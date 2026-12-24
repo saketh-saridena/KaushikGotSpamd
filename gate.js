@@ -96,7 +96,7 @@
       view.set(name);
       document.open();
       if (name === "invitation") prepareCover();
-      document.write(html);
+      document.write(name === "invitation" ? withCoverStyle(html) : html);
       document.close();
     } catch (err) {
       view.set(null);
@@ -107,10 +107,20 @@
   }
 
   /* The guest copy saves real RSVPs. A personal link (?i=...) shows that party's own events. */
+  // Prevent a flash of the legacy envelope while the invitation loads.
+  function withCoverStyle(html) {
+    return html.replace(/(<button id="open"[^>]*?) autofocus/, '$1').replace('<head>',`<head><style>
+      #cover:not([data-fold]){background:#930b21}
+      #cover:not([data-fold])::before{content:none}
+      #cover:not([data-fold]):not([data-fallback])>*{visibility:hidden}
+    </style>`);
+  }
+
   function prepareCover() {
     // document.write can pause at a stylesheet before the cover is parsed.
     function applyCover() {
-      try { installWeddingCover(); } catch (err) { console.warn("Using original invitation cover", err); }
+      try { installWeddingCover(); } catch (err) { document.getElementById('cover')?.setAttribute('data-fallback','');
+        console.warn("Using original invitation cover", err); }
     }
     document.addEventListener("DOMContentLoaded", applyCover, { once: true });
     document.addEventListener('DOMContentLoaded', () => {
@@ -223,7 +233,7 @@ applyCrimsonSkin();
      #cover .veil{display:none!important}
      #cover .leaf{top:0!important;bottom:0!important;left:0!important}
      #cover .leaf.right{left:50%!important;right:0!important}
-     #cover #open.foldSeal{top:65%!important;width:240px!important}
+     #cover #open.foldSeal{top:65%!important;width:min(240px,35svh)!important}
      #welcome .hero-names{font-size:43px!important;white-space:normal!important;max-width:100%}
      #welcome .hero-names span,#welcome .hero-names i{display:inline}
      .home-art{width:min(480px,88%)}
@@ -537,14 +547,6 @@ applyCrimsonSkin();
    #cover[data-fold].is-gone{display:none}
    #cover .leaf{position:absolute;inset:0 50% 0 0;background:linear-gradient(160deg,#7d1024,#5e0817 55%,#4a0613);overflow:hidden;transform-origin:left center;transition:transform 1.22s .21s cubic-bezier(.55,.03,.19,1);box-shadow:0 0 25px #30170f88}
    #cover .leaf.right{left:50%;right:0;transform-origin:right center}
-   #cover .leaf .door-art{position:absolute;inset:0;width:100%;height:100%}
-   #cover .leaf:after{content:'';position:absolute;inset:0;background:linear-gradient(#26100644,transparent 35%,#32140522 50%,#290d0570),linear-gradient(90deg,transparent 95%,#471b0940);border-right:2px solid #ffefbee6;box-shadow:inset -4px 0 #9d6b31,inset -5px 0 #ffe4ab}
-   #cover .right:after{transform:scaleX(-1)}
-   #cover .leaf:before{content:'';position:absolute;inset:13px 6px 13px 13px;border:1px solid #ffe4adbf;border-radius:44px 0 0 44px;z-index:2}
-   #cover .right:before{inset:13px 13px 13px 6px;border-radius:0 44px 44px 0}
-   #cover .sprig{position:absolute;z-index:3;width:min(44vw,28vh,245px);height:auto;left:10px;top:10px;filter:drop-shadow(0 1px 2px #532b17)}
-   #cover .sprig.low{top:auto;bottom:10px;transform:scaleY(-1)}
-   #cover .right .sprig{left:auto;right:10px;scale:-1 1}
    #cover.is-open .leaf{transform:rotateY(-88deg)}
    #cover.is-open .right{transform:rotateY(88deg)}
    #cover #open.foldSeal{all:unset;position:absolute;left:50%;top:65%;width:min(55vw,30vh,255px);aspect-ratio:220/156;display:grid;place-items:center;cursor:pointer;transform:translate(-50%,-50%);filter:drop-shadow(0 6px 9px #33170677);transition:opacity .32s,transform .42s}
@@ -554,61 +556,61 @@ applyCrimsonSkin();
    #cover.is-open #open.foldSeal{opacity:0;transform:translate(-50%,-50%) scale(1.16)}
    ${laptop ? `@media (orientation:landscape){
  #cover[data-fold]{perspective:140vh}
- #cover .veil{position:absolute;inset:-12%;transition:opacity 1s .23s;background:
- radial-gradient(circle at 18% 22%,rgba(245,154,12,.5) 0 10px,transparent 11px),
- radial-gradient(circle at 82% 30%,rgba(233,168,0,.45) 0 9px,transparent 10px),
- radial-gradient(circle at 24% 78%,rgba(47,107,58,.35) 0 26px,transparent 27px),
- radial-gradient(circle at 80% 82%,rgba(47,107,58,.3) 0 22px,transparent 23px),
- linear-gradient(160deg,#fbe3d9,#fdeeda 55%,#f7d9c8);
- background-size:180px 180px,220px 220px,340px 340px,300px 300px,cover}
  #cover[data-fold] .leaf{transition:transform .96s .045s cubic-bezier(.32,.12,.18,1);will-change:transform}
  #cover[data-fold].is-open .leaf.left{transform:rotateY(-90deg)}
  #cover[data-fold].is-open .leaf.right{transform:rotateY(90deg)}
  #cover[data-fold].is-open .leaf{box-shadow:none;outline:none}
- #cover[data-fold].is-open .veil{opacity:1}
+
  #cover[data-fold]{transition:opacity .39s 1.03s}
  #cover[data-fold] #open.foldSeal{transition:opacity .18s,transform .24s}
  #cover .leaf{top:4vh;bottom:4vh;left:calc(50% - 30.66667vh);outline:1px solid #eed191;box-shadow:0 12px 38px #20090355}
  #cover .leaf.right{left:50%;right:calc(50% - 30.66667vh)}
- #cover .sprig{width:19vh}
- #cover #open.foldSeal{top:74%;width:min(29vh,254px)}
+
+
  }
- @media (orientation:portrait){#cover .veil{display:none}}` : ''}
-   @media(prefers-reduced-motion:reduce){#cover[data-fold],#cover .leaf,#cover #open.foldSeal{transition:none}}
+` : ''}
+body.is-sealed #petals{mask-image:radial-gradient(ellipse min(200px,32vw) 30vh at 50% 65%,transparent 20%,#0005 66%,#000 100%);opacity:.85}
+#cover[data-fold]{background:#fff5e2;visibility:visible;transition:opacity .28s 1.435s}
+#cover[data-fold] .veil{display:none}
+#cover[data-fold] .leaf{background:#a1051e url("floral/doors.webp") left center/200% 100% no-repeat;
+  box-shadow:0 0 24px #5b100f38;backface-visibility:hidden;will-change:transform}
+#cover[data-fold] .leaf.right{background-position:right center}
+#cover[data-fold] .leaf:before{content:none}
+#cover[data-fold] .leaf:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#3f001019,transparent 6%,transparent 96%,#45031245);
+ border-right:1px solid #ffdfac;box-shadow:inset -2px 0 0 #a26130}
+#cover[data-fold] .leaf.right:after{transform:scaleX(-1)}
+#cover[data-fold].is-open .leaf{box-shadow:none}
+@media(min-width:701px){
+ #cover[data-fold]{width:min(560px,100vw);inset:0 auto 0 50%;transform:translateX(-50%)}
+ #cover[data-fold] .leaf{inset:0 50% 0 0!important;outline:none}
+ #cover[data-fold] .leaf.right{left:50%!important;right:0!important}
+ #cover[data-fold] #open.foldSeal{width:min(240px,35svh)!important}
+}
+@media (orientation:landscape) and (hover:hover) and (pointer:fine){
+ #cover[data-fold].desktop{transition:opacity .32s 1.04s}
+}
+@media (max-aspect-ratio: 7/13){
+ #cover[data-fold] .leaf{background-size:229% 100%;background-position:11.24% center}
+ #cover[data-fold] .leaf.right{background-position:88.76% center}
+}
+@media (orientation:landscape) and (max-height:530px){
+ #cover[data-fold] .leaf{background-size:200% auto;background-position:left 73%}
+ #cover[data-fold] .leaf.right{background-position:right 73%}
+}
+
+@media(min-width:701px){
+ html:has(#cover[data-fold]:not(.is-gone))::before{content:'';position:fixed;inset:0;pointer-events:none;
+  background:#fff0d9 url("floral/border.webp") center / 100% 100% no-repeat;z-index:-1}
+}
+@media(prefers-reduced-motion:reduce){#cover[data-fold],#cover[data-fold] .leaf{transition:none!important}}
    `;
-   const stems=Array.from({length:7},(_,i)=>`<g transform="translate(${23+i*19} ${37-16*Math.sin(i*.45)}) rotate(${-30+i*6})"><path d="M0 0 Q4 -13 17 -10 Q12 1 0 0 M0 0 Q10 0 13 12 Q2 11 0 0" fill="#fbe6b3" fill-opacity=".74"/></g>`).join('');
-   const branch=`<path d="M9 65Q42 -4 153 32Q172 37 177 19" fill="none"/>${stems}<circle cx="177" cy="19" r="3"/>`;
-   const sprig=`<svg aria-hidden="true" viewBox="0 0 186 186" stroke="#ffedbe" stroke-width="1" fill="#ffe0a0">${branch}<g transform="matrix(0 1 1 0 0 0)">${branch}</g><g transform="translate(27 27)">${Array.from({length:8},(_,i)=>`<ellipse rx="3" ry="8" cy="-9" transform="rotate(${45*i})"/>`).join('')}<circle r="5" fill="#ab7133"/></g></svg>`;
-   // Crimson stationery doors: original ivory floral artwork, no photo.
-   const doorArt=side=>{
-     const f='cf-'+side,l='cl-'+side;
-     const flower=(x,y,s)=>`<use href="#${f}" transform="translate(${x} ${y}) scale(${s})"/>`;
-     const leaf=(x,y,r,s=1)=>`<use href="#${l}" transform="translate(${x} ${y}) rotate(${r}) scale(${s})"/>`;
-     return `<svg class="door-art" viewBox="0 0 300 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"${side==='right'?' style="transform:scaleX(-1)"':''}>`
-     +`<defs><g id="${f}"><g fill="#fff3dc" stroke="#e8c98a"><ellipse cx="0" cy="-13" rx="7" ry="14"/>`
-     +`<ellipse cx="12" cy="-4" rx="7" ry="14" transform="rotate(72 12 -4)"/>`
-     +`<ellipse cx="8" cy="11" rx="7" ry="14" transform="rotate(144 8 11)"/>`
-     +`<ellipse cx="-8" cy="11" rx="7" ry="14" transform="rotate(216 -8 11)"/>`
-     +`<ellipse cx="-12" cy="-4" rx="7" ry="14" transform="rotate(288 -12 -4)"/></g>`
-     +`<circle r="5" fill="#d9a441"/></g>`
-     +`<path id="${l}" d="M0 0C14-16 34-20 52-14 42 2 20 10 0 0Z" fill="#f3e2bd" stroke="#d9b96a"/></defs>`
-     +`<g fill="none" stroke="#f3e2bd" stroke-width="2.4" stroke-linecap="round">`
-     +`<path d="M-10 90C70 40 150 60 215 25c45-24 75-12 92 8"/>`
-     +`<path d="M-10 190C55 150 95 175 150 140c35-22 70-18 96 2"/>`
-     +`<path d="M-10 710C70 760 150 740 215 775c45 24 75 12 92-8"/>`
-     +`<path d="M-10 615C55 655 95 630 150 665c35 22 70 18 96-2"/>`
-     +`<path d="M28-10C45 90 20 170 42 260"/><path d="M28 810C45 710 20 630 42 540"/></g>`
-     +flower(52,78,1.15)+flower(150,52,.8)+flower(258,40,.95)+flower(70,168,.75)
-     +flower(205,138,.65)+flower(52,722,1.15)+flower(150,748,.8)+flower(258,760,.95)
-     +flower(70,632,.75)+flower(205,662,.65)+flower(38,300,.7)+flower(38,500,.7)
-     +leaf(84,92,24)+leaf(180,70,-18,.85)+leaf(30,392,58,.8)+leaf(30,430,122,.8)
-     +`</svg>`;
-   };
+   // One continuous engraving split exactly down the middle.
    const halves=['left','right'].map(side=>{
-   const panel=document.createElement('div');panel.className='leaf '+side;panel.setAttribute('aria-hidden','true');
-   panel.insertAdjacentHTML('beforeend',doorArt(side));
-   for(const pos of ['high','low'])panel.insertAdjacentHTML('beforeend',sprig.replace('<svg ', '<svg class="sprig '+pos+'" '));
-   return panel});
+     const panel=document.createElement('div');
+     panel.className='leaf '+side;
+     panel.setAttribute('aria-hidden','true');
+     return panel;
+   });
    const contour='M110 3 C127 17 152 8 166 25 Q178 41 195 42 Q197 65 217 78 Q197 91 195 114 Q178 115 166 131 C152 148 127 139 110 153 C93 139 68 148 54 131 Q42 115 25 114 Q23 91 3 78 Q23 65 25 42 Q42 41 54 25 C68 8 93 17 110 3Z';
    button.className='foldSeal';button.removeAttribute('autofocus');if(document.activeElement===button)button.blur();button.setAttribute('aria-label','Open the invitation. Music will play unless muted.');
    button.innerHTML=`<svg aria-hidden="true" viewBox="0 0 220 156"><defs><radialGradient id="foldPearl"><stop stop-color="#fffef8"/><stop offset=".85" stop-color="#fff5df"/><stop offset="1" stop-color="#ecd1a3"/></radialGradient></defs>
@@ -620,13 +622,8 @@ applyCrimsonSkin();
    <text x="111" y="102" font-family="Georgia,serif" font-size="12" letter-spacing="2">TAP TO OPEN</text>
    <text x="110" y="121" font-family="Georgia,serif" font-size="10" fill="#805335">&#9834; With music</text></g></svg>`;
    document.head.append(style);cover.dataset.fold='yes';
-   if (laptop) {
-     const veil = document.createElement('div');
-     veil.className = 'veil';
-     cover.replaceChildren(veil, ...halves, button);
-   } else {
-     cover.replaceChildren(...halves, button);
-   }
+   if(laptop)cover.classList.add('desktop');
+   cover.replaceChildren(...halves,button);
   }
 
 function enhanceWelcome(){
@@ -763,7 +760,7 @@ reduced.addEventListener('change',()=>{finish();control.hidden=reduced.matches})
       const html = await res.text();
       document.open();
       prepareCover();
-      document.write(html);
+      document.write(withCoverStyle(html));
       document.close();
     } catch {
       say('The invitation could not open. Check your connection and refresh the page.');

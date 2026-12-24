@@ -430,11 +430,11 @@ applyCrimsonSkin();
 
 
     const EVENT_DETAILS={
-      pellikuthuru:{food:'Lunch will be served',name:'Pelli Kuthuru and Pelli Koduku',when:'Thursday, March 11, 2027',time:'Starts at 9:30 AM',where:'RH Farm Life',map:'https://www.airbnb.com/rooms/51219078',attire:'To be announced',tag:'Spandana becomes the bride.'},
-      mehendi:{food:'Dinner will be served',name:'Mehendi',when:'Thursday, March 11, 2027',time:'Starts at 6:30 PM',where:'RH Farm Life',map:'https://www.airbnb.com/rooms/51219078',attire:'To be announced',tag:'Lantern light, darkening hands.'},
-      sangeet:{food:'Dinner will be served',name:'Engagement & Sangeet',when:'Friday, March 12, 2027',time:'Starts at 6:30 PM',where:'Avula Ranch',map:'https://www.airbnb.com/rooms/1627230874231929790',attire:'To be announced',tag:'Everybody dances. Yes, you too.'},
-      haldi:{food:'Snacks will be served',name:'Haldi',when:'Saturday, March 13, 2027',time:'Starts at 3:00 PM',where:'RH Farm Life',map:'https://www.airbnb.com/rooms/51219078',attire:'To be announced',tag:'Turmeric, and plenty of it.'},
-      wedding:{food:'Breakfast and lunch will be served',name:'Wedding',when:'Sunday, March 14, 2027',time:'Starts at 10:00 AM',where:'Avula Ranch',map:'https://www.airbnb.com/rooms/1627230874231929790',attire:'To be announced',tag:'The muhurtham.'}
+      pellikuthuru:{food:'Lunch will be served',name:'Pelli Kuthuru and Pelli Koduku',when:'Thursday, March 11, 2027',time:'Starts at 9:30 AM',where:'RH Farm Life, Celina, Texas',attire:'To be announced',tag:'Spandana becomes the bride.'},
+      mehendi:{food:'Dinner will be served',name:'Mehendi',when:'Thursday, March 11, 2027',time:'Starts at 6:30 PM',where:'RH Farm Life, Celina, Texas',attire:'To be announced',tag:'Lantern light, darkening hands.'},
+      sangeet:{food:'Dinner will be served',name:'Engagement & Sangeet',when:'Friday, March 12, 2027',time:'Starts at 6:30 PM',where:'Avula Ranch, Celina, Texas',attire:'To be announced',tag:'Everybody dances. Yes, you too.'},
+      haldi:{food:'Snacks will be served',name:'Haldi',when:'Saturday, March 13, 2027',time:'Starts at 3:00 PM',where:'RH Farm Life, Celina, Texas',attire:'To be announced',tag:'Turmeric, and plenty of it.'},
+      wedding:{food:'Breakfast and lunch will be served',name:'Wedding',when:'Sunday, March 14, 2027',time:'Starts at 10:00 AM',where:'Avula Ranch, Celina, Texas',attire:'To be announced',tag:'The muhurtham.'}
     };
     const factsFor=d=>'<dt>Time</dt><dd>'+d.time+'</dd><dt>Where</dt><dd>'+d.where
       +'</dd><dt>Attire</dt><dd>'+d.attire+'</dd>';

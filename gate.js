@@ -265,7 +265,7 @@ applyCrimsonSkin();
     @media(max-width:560px){.count-box{width:62px}.count-boxes{gap:8px}}
 
     .bar-nav a.events-nav{display:inline!important}
-    .event .floral-margins,#yours .floral-margins{display:none!important}
+    .event .floral-margins,#yours .floral-margins,#travel .floral-margins{display:none!important}
     .fun-about{display:none!important}
     form.rsvp .fun{display:block!important;margin-top:14px;text-align:left}
     /* Laptop compressed to mobile-width column: same look everywhere */
@@ -435,11 +435,11 @@ applyCrimsonSkin();
 
 
     const EVENT_DETAILS={
-      pellikuthuru:{food:'Lunch will be served',name:'Pelli Kuthuru and Pelli Koduku',when:'Thursday, March 11, 2027',time:'Starts at 9:30 AM',where:'RH Farm Life, Celina, Texas',map:'https://www.google.com/maps/search/?api=1&query=RH+Farm+Life+Celina+TX',attire:'To be announced',tag:'Spandana becomes the bride.'},
-      mehendi:{food:'Dinner will be served',name:'Mehendi',when:'Thursday, March 11, 2027',time:'Starts at 6:30 PM',where:'RH Farm Life, Celina, Texas',map:'https://www.google.com/maps/search/?api=1&query=RH+Farm+Life+Celina+TX',attire:'To be announced',tag:'Lantern light, darkening hands.'},
+      pellikuthuru:{food:'Veg lunch will be served',name:'Pelli Kuthuru and Pelli Koduku',when:'Thursday, March 11, 2027',time:'Starts at 9:30 AM',where:'RH Farm Life, Celina, Texas',map:'https://www.google.com/maps/search/?api=1&query=RH+Farm+Life+Celina+TX',attire:'To be announced',tag:'Spandana becomes the bride.'},
+      mehendi:{food:'Veg dinner will be served',name:'Mehendi',when:'Thursday, March 11, 2027',time:'Starts at 6:30 PM',where:'RH Farm Life, Celina, Texas',map:'https://www.google.com/maps/search/?api=1&query=RH+Farm+Life+Celina+TX',attire:'To be announced',tag:'Lantern light, darkening hands.'},
       sangeet:{food:'Dinner will be served',name:'Engagement & Sangeet',when:'Friday, March 12, 2027',time:'Starts at 6:30 PM',where:'Avula Ranch, Celina, Texas',map:'https://www.google.com/maps/search/?api=1&query=Avula+Ranch+Celina+TX',attire:'To be announced',tag:'Everybody dances. Yes, you too.'},
-      haldi:{food:'Snacks will be served',name:'Haldi',when:'Saturday, March 13, 2027',time:'Starts at 3:00 PM',where:'RH Farm Life, Celina, Texas',map:'https://www.google.com/maps/search/?api=1&query=RH+Farm+Life+Celina+TX',attire:'To be announced',tag:'Turmeric, and plenty of it.'},
-      wedding:{food:'Breakfast and lunch will be served',name:'Wedding',when:'Sunday, March 14, 2027',time:'Starts at 10:00 AM',where:'Avula Ranch, Celina, Texas',map:'https://www.google.com/maps/search/?api=1&query=Avula+Ranch+Celina+TX',attire:'To be announced',tag:'The muhurtham.'}
+      haldi:{food:'Veg snacks will be served',name:'Haldi',when:'Saturday, March 13, 2027',time:'Starts at 3:00 PM',where:'RH Farm Life, Celina, Texas',map:'https://www.google.com/maps/search/?api=1&query=RH+Farm+Life+Celina+TX',attire:'To be announced',tag:'Turmeric, and plenty of it.'},
+      wedding:{food:'Veg breakfast and lunch will be served',name:'Wedding',when:'Sunday, March 14, 2027',time:'Starts at 10:00 AM',where:'Avula Ranch, Celina, Texas',map:'https://www.google.com/maps/search/?api=1&query=Avula+Ranch+Celina+TX',attire:'To be announced',tag:'The muhurtham.'}
     };
     const factsFor=d=>'<dt>Time</dt><dd>'+d.time+'</dd><dt>Where</dt><dd>'+d.where
       +'</dd><dt>Attire</dt><dd>'+d.attire+'</dd>';

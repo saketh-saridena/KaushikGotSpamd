@@ -267,6 +267,7 @@ applyCrimsonSkin();
     .bar-nav a.events-nav{display:inline!important}
     .event .floral-margins{display:none!important}
     .fun-about{display:none!important}
+    form.rsvp .fun{display:block!important;margin-top:14px;text-align:left}
     /* Laptop compressed to mobile-width column: same look everywhere */
     @media(min-width:701px){
      html{background:#e7d7bd}

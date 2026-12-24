@@ -433,6 +433,51 @@ applyCrimsonSkin();
     setTimeout(fillEventDetails,1200);
     setTimeout(fillEventDetails,3500);
 
+
+    // Celebrations pages: matching floral margins, centered title, 4-row details.
+    const evStyle=document.createElement('style');
+    evStyle.textContent=`
+    .event{overflow:hidden}
+    .event-copy{text-align:center;max-width:470px;margin-inline:auto;position:relative;z-index:1}
+    .event .event-when{text-align:center;color:#a8741a;font-weight:600;letter-spacing:.04em}
+    .event h2{font-size:clamp(2.3rem,8.5vw,3.3rem)!important;line-height:1.08;text-align:center;
+     margin:.08em auto .35em;max-width:100%;overflow-wrap:break-word}
+    .event .tagline,.event .blurb,.event .facts{display:none!important}
+    .event-details{text-align:left;margin:18px auto 6px;max-width:400px;display:grid;gap:15px}
+    .event-details .row{display:flex;gap:14px;align-items:flex-start;color:#2a1410;font-size:1.13rem;line-height:1.35}
+    .event-details svg{flex:0 0 24px;width:24px;height:24px;stroke:#8e1230;fill:none;stroke-width:1.7;
+     stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+    .event-details b{font-weight:650}
+    .event-details small{display:block;color:#66564a;font-size:.98rem;margin-top:1px}
+    .event .rsvp{text-align:left}`;
+    document.head.append(evStyle);
+    const ICONS={
+      cal:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+      clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+      pin:'<svg viewBox="0 0 24 24"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+      shirt:'<svg viewBox="0 0 24 24"><path d="M8 4 3 8l3 3 2-1v10h8V10l2 1 3-3-5-4a4 4 0 0 1-8 0z"/></svg>'};
+    function dressEventPages(){
+      document.querySelectorAll('.event').forEach(sec=>{
+        if(!sec.querySelector('.floral-margins')){
+          const sides=document.createElement('div');sides.className='floral-margins';
+          sides.setAttribute('aria-hidden','true');sec.prepend(sides);
+        }
+        const d=EVENT_DETAILS[sec.id];if(!d)return;
+        const copy=sec.querySelector('.event-copy');if(!copy)return;
+        if(copy.querySelector('.event-details'))return;
+        const box=document.createElement('div');box.className='event-details';
+        box.innerHTML=
+          '<div class="row">'+ICONS.cal+'<span><b>'+d.when+'</b></span></div>'
+          +'<div class="row">'+ICONS.clock+'<span>'+d.time+'</span></div>'
+          +'<div class="row">'+ICONS.pin+'<span><b>'+d.where+'</b></span></div>'
+          +'<div class="row">'+ICONS.shirt+'<span>Attire: '+d.attire+'</span></div>';
+        const form=copy.querySelector('.rsvp');
+        if(form)form.before(box);else copy.append(box);
+      });
+    }
+    dressEventPages();
+    [800,1800,3200,5500].forEach(ms=>setTimeout(dressEventPages,ms));
+
     const garland='<svg viewBox="0 0 600 60" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g>'
      +[30,90,150,210,270,330,390,450,510,570].map((x,i)=>{
         const drop=16+(i%3)*11;let s='';
@@ -454,7 +499,7 @@ applyCrimsonSkin();
       cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
       petals.forEach(p=>{p.x*=W/ow;p.y*=H/oh;});}
     function make(seed){return{x:Math.random()*W,y:seed?Math.random()*H:-30,
-      r:5+Math.random()*8,vy:.35+Math.random()*.75,sway:.4+Math.random()*1.1,
+      r:5+Math.random()*8,vy:.75+Math.random()*1.05,sway:.4+Math.random()*1.1,
       phase:Math.random()*6.28,rot:Math.random()*6.28,vr:(Math.random()-.5)*.02,
       c:colors[Math.floor(Math.random()*colors.length)]};}
     size();addEventListener('resize',size);

@@ -450,7 +450,7 @@ applyCrimsonSkin();
     .event-details b{font-weight:650}
     .event-details small{display:block;color:#66564a;font-size:.98rem;margin-top:1px}
     .event .rsvp{text-align:left}
-    .event-food{text-align:center;font-style:italic;color:#76232c;font-size:1.12rem;margin:.15em auto .5em}
+    .event-food{text-align:left;font-style:italic;font-weight:300;color:#8a7466;font-size:1.02rem;margin:10px 0 2px 38px}
     #sangeet h2{font-size:clamp(1.65rem,5.6vw,2.05rem)!important;white-space:nowrap}`;
     document.head.append(evStyle);
     const ICONS={
@@ -475,7 +475,7 @@ applyCrimsonSkin();
           +'<div class="row">'+ICONS.shirt+'<span>Attire: '+d.attire+'</span></div>';
         if(d.food&&!copy.querySelector('.event-food')){
           const fp=document.createElement('p');fp.className='event-food';fp.textContent=d.food;
-          const h2=copy.querySelector('h2');if(h2)h2.after(fp);
+          box.append(fp);
         }
         const form=copy.querySelector('.rsvp');
         if(form)form.before(box);else copy.append(box);

@@ -582,7 +582,7 @@ applyCrimsonSkin();
       const n=window.__guestFamilyName;if(!n)return;
       document.querySelectorAll('.family-banner').forEach(el=>el.remove());
       const mk=()=>{const d=document.createElement('p');d.className='family-banner';
-        d.textContent='This invitation is made especially for you 💌';return d;};
+        d.textContent='';d.style.display='none';return d;};
       const place=document.querySelector('.home-place');
       if(place)place.after(mk());
       const yours=document.getElementById('yours');

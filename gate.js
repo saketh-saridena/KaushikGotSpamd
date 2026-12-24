@@ -270,7 +270,7 @@ applyCrimsonSkin();
      body{max-width:560px;margin-left:auto!important;margin-right:auto!important;position:relative;overflow-x:hidden;
       box-shadow:0 0 70px rgba(74,6,19,.28)}
      .bar{left:50%;right:auto;width:560px;transform:translateX(-50%)}
-     .bar-nav a:not(:last-child){display:none}
+     .bar-nav a:not(:last-child):not(.events-nav){display:none} .bar-nav a.events-nav{display:inline!important}
      #cover[data-fold]{left:50%;right:auto;width:560px;transform:translateX(-50%)}
      #cover .veil{display:none!important}
      #cover .leaf{top:0!important;bottom:0!important;left:0!important}

@@ -124,7 +124,7 @@
       .replace(/"event-mehendi"\s*:\s*"[^"]*"/, '"event-mehendi":"' + mehArt + '"')
       .replace(/"event-sangeet"\s*:\s*"[^"]*"/, '"event-sangeet":"' + sanArt + '"')
       .replace(/"event-wedding"\s*:\s*"[^"]*"/, '"event-wedding":"' + wedArt + '"');
-    html=html.replace('</body>',"<script>document.addEventListener("DOMContentLoaded",function(){var yours=[].slice.call(document.querySelectorAll("a")).filter(function(e){return /Your RSVPs/.test(e.textContent)})[0];if(yours&&!document.querySelector(".events-nav")){var a=document.createElement("a");a.className="events-nav";a.href="#schedule";a.textContent="Events";a.style.cssText="margin-right:16px;color:#8e1230;font-weight:600;text-decoration:none";yours.parentNode.insertBefore(a,yours);}});</script>"+'</body>');
+        html=html.replace(/(<a[^>]*href="#yours"[^>]*>)/,'<a class="events-nav" href="#schedule" style="margin-right:16px;color:#8e1230;font-weight:600;text-decoration:none">Events</a>$1');
     return html.replace(/(<button id="open"[^>]*?) autofocus/, '$1').replace('<head>',`<head><style>
       #cover:not([data-fold]){background:#930b21}
       #cover:not([data-fold])::before{content:none}

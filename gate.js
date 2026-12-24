@@ -278,7 +278,7 @@ applyCrimsonSkin();
     .invite .invite-title{display:none!important}
     form.rsvp{background:#fffaf0!important;border:1px solid #d9b878!important;border-radius:20px!important;box-shadow:0 8px 24px rgba(120,60,20,.12)!important;padding:20px!important}
     form.rsvp .fun textarea{background:#fdf3e3!important;border:0!important;border-radius:12px!important}
-    .event:not(#wedding) form.rsvp .fun{display:none!important}
+    .event:not(#wedding) form.rsvp .fun,#all-rsvp .rsvp-card:not(:last-of-type) form.rsvp .fun{display:none!important}
     form.rsvp{font-family:Georgia,serif!important;letter-spacing:.02em}
     form.rsvp button,form.rsvp label{font-family:Georgia,serif!important}
     form.rsvp .choices label,form.rsvp .choice{border:1.5px solid #b98a2f!important;border-radius:999px!important;background:transparent!important;color:#6d0f24!important;padding:12px 16px!important;transition:all .25s!important;cursor:pointer}

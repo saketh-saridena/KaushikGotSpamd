@@ -472,7 +472,13 @@ applyCrimsonSkin();
         ctx.fill();ctx.restore();});
       if(!document.hidden)requestAnimationFrame(tick);
       else setTimeout(()=>{last=performance.now();requestAnimationFrame(tick);},400);}
-    requestAnimationFrame(tick);
+    // Petals start only once the cover opens - opening page shows only the card.
+    const startPetals=()=>{petals=petals.map(()=>{const p=make(false);p.y=-30-Math.random()*H*.6;return p;});
+      last=performance.now();requestAnimationFrame(tick);};
+    const coverEl=document.getElementById('cover');
+    if(!coverEl||coverEl.classList.contains('is-gone'))startPetals();
+    else new MutationObserver((_,mo)=>{if(coverEl.classList.contains('is-gone')){mo.disconnect();startPetals();}})
+      .observe(coverEl,{attributes:true,attributeFilter:['class']});
   }
 
   function installWeddingCover(){
@@ -513,7 +519,7 @@ applyCrimsonSkin();
 
  }
 ` : ''}
-body.is-sealed #petals{mask-image:radial-gradient(ellipse min(200px,32vw) 30vh at 50% 65%,transparent 20%,#0005 66%,#000 100%);opacity:.85}
+body.is-sealed #petals{display:none}
 #cover[data-fold]{background:#fff5e2;visibility:visible;transition:opacity .28s 1.435s}
 #cover[data-fold] .veil{display:none}
 #cover[data-fold] .leaf{background:#a1051e url("floral/doors.webp") left center/200% 100% no-repeat;

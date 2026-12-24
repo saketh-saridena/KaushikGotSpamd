@@ -440,9 +440,9 @@ applyCrimsonSkin();
     .event{overflow:hidden}
     .event-copy{text-align:center;max-width:470px;margin-inline:auto;position:relative;z-index:1}
     .event .event-when{text-align:center;color:#a8741a;font-weight:600;letter-spacing:.04em}
-    .event h2{font-size:clamp(2rem,7.2vw,2.75rem)!important;line-height:1.08;text-align:center;
+    .event h2{font-size:clamp(1.9rem,6.8vw,2.45rem)!important;line-height:1.08;text-align:center;
      margin:.08em auto .1em;max-width:100%;overflow-wrap:normal;word-break:keep-all}
-    .event .tagline,.event .blurb,.event .facts{display:none!important}
+    .event .tagline,.event .blurb,.event .facts,.event .rites{display:none!important}
     .event-details{text-align:left;margin:8px auto 6px;max-width:400px;display:grid;gap:15px}
     .event-details .row{display:flex;gap:14px;align-items:flex-start;color:#2a1410;font-size:1.13rem;line-height:1.35}
     .event-details svg{flex:0 0 24px;width:24px;height:24px;stroke:#8e1230;fill:none;stroke-width:1.7;

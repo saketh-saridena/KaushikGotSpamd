@@ -449,7 +449,8 @@ applyCrimsonSkin();
      stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
     .event-details b{font-weight:650}
     .event-details small{display:block;color:#66564a;font-size:.98rem;margin-top:1px}
-    .event .rsvp{text-align:left}`;
+    .event .rsvp{text-align:left}
+    #sangeet h2{font-size:clamp(1.65rem,5.6vw,2.05rem)!important;white-space:nowrap}`;
     document.head.append(evStyle);
     const ICONS={
       cal:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',

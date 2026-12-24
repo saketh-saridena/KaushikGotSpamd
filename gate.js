@@ -266,7 +266,7 @@ applyCrimsonSkin();
     @media(max-width:560px){.count-box{width:62px}.count-boxes{gap:8px}}
 
     .bar-nav a.events-nav{display:inline!important}
-    .event .floral-margins,#yours .floral-margins,#travel .floral-margins{display:none!important}
+    .floral-margins{display:none!important}#invitation .floral-margins{display:block!important}
     .invite .invite-title{display:none!important}
     form.rsvp{background:#fffaf0!important;border:1px solid #d9b878!important;border-radius:20px!important;box-shadow:0 8px 24px rgba(120,60,20,.12)!important;padding:20px!important}
     form.rsvp .fun textarea{background:#fdf3e3!important;border:0!important;border-radius:12px!important}
@@ -278,7 +278,7 @@ applyCrimsonSkin();
     form.rsvp .choices label:has(input:checked),form.rsvp .choice:has(input:checked){background:#8e1230!important;color:#fff!important;border-color:#8e1230!important}
     form.rsvp .choice *{background:transparent!important;color:inherit!important;border:0!important;box-shadow:none!important}
     form.rsvp .choices{display:flex!important;gap:10px!important}form.rsvp .choice{flex:1!important;text-align:center!important}
-    @media(min-width:700px){.bar{width:min(560px,100%)!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important}.bar-nav{flex-wrap:nowrap!important;gap:14px!important}.bar-nav a{white-space:nowrap!important;font-size:.95rem!important}}
+    @media(min-width:700px){.scratch-wrap,.date-seal{max-width:420px!important;margin-left:auto!important;margin-right:auto!important}.bar{width:min(560px,100%)!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important}.bar-nav{flex-wrap:nowrap!important;gap:14px!important}.bar-nav a{white-space:nowrap!important;font-size:.95rem!important}}
     .fun-about{display:none!important}
     form.rsvp .fun{display:block!important;margin-top:14px;text-align:left}
     /* Laptop compressed to mobile-width column: same look everywhere */
@@ -448,11 +448,11 @@ applyCrimsonSkin();
 
 
     const EVENT_DETAILS={
-      pellikuthuru:{food:'Veg lunch will be served',name:'Pelli Kuthuru and Pelli Koduku',when:'Thursday, March 11, 2027',time:'Starts at 9:30 AM',where:'RH Farm Life, Celina, Texas',map:'https://www.google.com/maps/search/?api=1&query=RH+Farm+Life+Celina+TX',attire:'To be announced',tag:'Spandana becomes the bride.'},
-      mehendi:{food:'Veg dinner will be served',name:'Mehendi',when:'Thursday, March 11, 2027',time:'Starts at 6:30 PM',where:'RH Farm Life, Celina, Texas',map:'https://www.google.com/maps/search/?api=1&query=RH+Farm+Life+Celina+TX',attire:'To be announced',tag:'Lantern light, darkening hands.'},
-      sangeet:{food:'Dinner will be served',name:'Engagement & Sangeet',when:'Friday, March 12, 2027',time:'Starts at 6:30 PM',where:'Avula Ranch, Celina, Texas',map:'https://www.google.com/maps/search/?api=1&query=Avula+Ranch+Celina+TX',attire:'To be announced',tag:'Everybody dances. Yes, you too.'},
-      haldi:{food:'Veg snacks will be served',name:'Haldi',when:'Saturday, March 13, 2027',time:'Starts at 3:00 PM',where:'RH Farm Life, Celina, Texas',map:'https://www.google.com/maps/search/?api=1&query=RH+Farm+Life+Celina+TX',attire:'To be announced',tag:'Turmeric, and plenty of it.'},
-      wedding:{food:'Veg breakfast and lunch will be served',name:'Wedding',when:'Sunday, March 14, 2027',time:'Starts at 10:00 AM',where:'Avula Ranch, Celina, Texas',map:'https://www.google.com/maps/search/?api=1&query=Avula+Ranch+Celina+TX',attire:'To be announced',tag:'The muhurtham.'}
+      pellikuthuru:{food:'Veg lunch will be served',name:'Pelli Kuthuru and Pelli Koduku',when:'Thursday, March 11, 2027',time:'Starts at 9:30 AM',where:'7939 County Road 101, Celina, TX 75009',map:'https://www.google.com/maps/search/?api=1&query=7939+County+Road+101+Celina+TX+75009',attire:'To be announced',tag:'Spandana becomes the bride.'},
+      mehendi:{food:'Veg dinner will be served',name:'Mehendi',when:'Thursday, March 11, 2027',time:'Starts at 6:30 PM',where:'7939 County Road 101, Celina, TX 75009',map:'https://www.google.com/maps/search/?api=1&query=7939+County+Road+101+Celina+TX+75009',attire:'To be announced',tag:'Lantern light, darkening hands.'},
+      sangeet:{food:'Dinner will be served',name:'Engagement & Sangeet',when:'Friday, March 12, 2027',time:'Starts at 6:30 PM',where:'8411 Shady Brook Ln, Celina, TX 75009',map:'https://www.google.com/maps/search/?api=1&query=8411+Shady+Brook+Ln+Celina+TX+75009',attire:'To be announced',tag:'Everybody dances. Yes, you too.'},
+      haldi:{food:'Veg snacks will be served',name:'Haldi',when:'Saturday, March 13, 2027',time:'Starts at 3:00 PM',where:'7939 County Road 101, Celina, TX 75009',map:'https://www.google.com/maps/search/?api=1&query=7939+County+Road+101+Celina+TX+75009',attire:'To be announced',tag:'Turmeric, and plenty of it.'},
+      wedding:{food:'Veg breakfast and lunch will be served',name:'Wedding',when:'Sunday, March 14, 2027',time:'Starts at 10:00 AM',where:'8411 Shady Brook Ln, Celina, TX 75009',map:'https://www.google.com/maps/search/?api=1&query=8411+Shady+Brook+Ln+Celina+TX+75009',attire:'To be announced',tag:'The muhurtham.'}
     };
     const factsFor=d=>'<dt>Time</dt><dd>'+d.time+'</dd><dt>Where</dt><dd>'+d.where
       +'</dd><dt>Attire</dt><dd>'+d.attire+'</dd>';
@@ -608,7 +608,7 @@ applyCrimsonSkin();
     }
     document.addEventListener('guest-family',showFamilyName);
     showFamilyName();
-const closingLine=()=>{const y=document.getElementById('yours');if(!y||y.querySelector('.closing-line'))return;const d=document.createElement('p');d.className='closing-line';d.textContent='We would love for you to be there';d.style.cssText='text-align:center;font-family:Cormorant Garamond,Georgia,serif;font-size:1.9rem;color:#8e1230;margin:28px auto 6px';const tags=[...y.querySelectorAll('*')].filter(e=>e.children.length===0&&/#KaushikGotSpam/.test(e.textContent));if(tags.length)tags[tags.length-1].before(d);else y.appendChild(d);};const closeTimer=setInterval(closingLine,800);setTimeout(()=>clearInterval(closeTimer),20000);
+const closingLine=()=>{const y=document.getElementById('yours');if(!y||y.querySelector('.closing-line'))return;const d=document.createElement('p');d.className='closing-line';d.textContent='We would love for you to be there';d.style.cssText='text-align:center;font-family:Cormorant Garamond,Georgia,serif;font-size:1.9rem;color:#8e1230;margin:28px auto 6px';const names=[...y.querySelectorAll('*')].filter(e=>e.children.length<=2&&/Spandana\s*&\s*Kaushik/.test(e.textContent));if(names.length)names[names.length-1].before(d);else y.appendChild(d);};const closeTimer=setInterval(closingLine,800);setTimeout(()=>clearInterval(closeTimer),20000);
 if(location.hash){history.replaceState(null,'',location.pathname+location.search);window.scrollTo(0,0);}
 const addFood=()=>{const sec=document.getElementById('sangeet');if(!sec||sec.querySelector('.food-split'))return;const form=sec.querySelector('form.rsvp');if(!form)return;const d=document.createElement('div');d.className='food-split';d.style.cssText='margin:14px 0;text-align:left';d.innerHTML='<p style="margin:0 0 8px;font-weight:600">Dinner preference</p>'+['Veg','Non-veg'].map((l,i)=>'<div style="display:flex;justify-content:space-between;align-items:center;margin:6px 0"><span>'+l+'</span><span><button type="button" data-f="'+i+'" data-d="-1" style="width:34px;height:34px;border-radius:50%">−</button> <b id="food-'+i+'">0</b> <button type="button" data-f="'+i+'" data-d="1" style="width:34px;height:34px;border-radius:50%">+</button></span></div>').join('');const fun=form.querySelector('.fun');form.insertBefore(d,fun||null);window.__vegCount=0;window.__nonvegCount=0;d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.f,delta=+b.dataset.d;if(i===0)window.__vegCount=Math.max(0,window.__vegCount+delta);else window.__nonvegCount=Math.max(0,window.__nonvegCount+delta);document.getElementById('food-0').textContent=window.__vegCount;document.getElementById('food-1').textContent=window.__nonvegCount;});};const foodTimer=setInterval(addFood,800);setTimeout(()=>clearInterval(foodTimer),20000);
 const fixFun=()=>{document.querySelectorAll('.fun-q').forEach(e=>{if(e.textContent!=='Add any notes to us')e.textContent='Add any notes to us';});document.querySelectorAll('.fun textarea').forEach(e=>e.placeholder='Anything we should know?');};const funTimer=setInterval(fixFun,800);setTimeout(()=>clearInterval(funTimer),20000);

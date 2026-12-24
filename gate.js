@@ -264,6 +264,7 @@ applyCrimsonSkin();
     .count-box span{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#8a6a3b}
     @media(max-width:560px){.count-box{width:62px}.count-boxes{gap:8px}}
 
+    .bar-nav a.events-nav{display:inline!important}
     /* Laptop compressed to mobile-width column: same look everywhere */
     @media(min-width:701px){
      html{background:#e7d7bd}

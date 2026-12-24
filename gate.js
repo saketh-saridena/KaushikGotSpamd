@@ -389,11 +389,11 @@ applyCrimsonSkin();
 
 
     const EVENT_DETAILS={
-      pellikuthuru:{name:'Pellikuthuru',when:'Thursday, March 11, 2027',time:'8:00 AM – 1:00 PM',where:'Venue to be announced',attire:'To be announced',tag:'Spandana becomes the bride.'},
-      mehendi:{name:'Mehendi',when:'Thursday, March 11, 2027',time:'6:00 – 9:00 PM',where:'Venue to be announced',attire:'To be announced',tag:'Lantern light, darkening hands.'},
-      sangeet:{name:'Engagement & Sangeet',when:'Friday, March 12, 2027',time:'7:00 PM – 1:00 AM',where:'Avula Ranch',attire:'To be announced',tag:'Everybody dances. Yes, you too.'},
-      haldi:{name:'Haldi',when:'Saturday, March 13, 2027',time:'9:00 AM – 1:00 PM',where:'Venue to be announced',attire:'To be announced',tag:'Turmeric, and plenty of it.'},
-      wedding:{name:'Wedding',when:'Sunday, March 14, 2027',time:'8:00 AM – 3:00 PM · Muhurtham 11:25 AM',where:'Avula Ranch',attire:'To be announced',tag:'The muhurtham.'}
+      pellikuthuru:{name:'Pellikuthuru',when:'Thursday, March 11, 2027',time:'Starts at 9:30 AM',where:'Venue to be announced',attire:'To be announced',tag:'Spandana becomes the bride.'},
+      mehendi:{name:'Mehendi',when:'Thursday, March 11, 2027',time:'Starts at 6:30 PM',where:'Venue to be announced',attire:'To be announced',tag:'Lantern light, darkening hands.'},
+      sangeet:{name:'Engagement & Sangeet',when:'Friday, March 12, 2027',time:'Starts at 6:30 PM',where:'Avula Ranch',attire:'To be announced',tag:'Everybody dances. Yes, you too.'},
+      haldi:{name:'Haldi',when:'Saturday, March 13, 2027',time:'Starts at 3:00 PM',where:'Venue to be announced',attire:'To be announced',tag:'Turmeric, and plenty of it.'},
+      wedding:{name:'Wedding',when:'Sunday, March 14, 2027',time:'Starts at 10:00 AM',where:'Avula Ranch',attire:'To be announced',tag:'The muhurtham.'}
     };
     const factsFor=d=>'<dt>Time</dt><dd>'+d.time+'</dd><dt>Where</dt><dd>'+d.where
       +'</dd><dt>Attire</dt><dd>'+d.attire+'</dd>';
@@ -442,7 +442,7 @@ applyCrimsonSkin();
     .event .event-when{text-align:center;color:#a8741a;font-weight:600;letter-spacing:.04em}
     .event h2{font-size:clamp(1.9rem,6.8vw,2.45rem)!important;line-height:1.08;text-align:center;
      margin:.08em auto .1em;max-width:100%;overflow-wrap:normal;word-break:keep-all}
-    .event .tagline,.event .blurb,.event .facts,.event .rites{display:none!important}
+    .event .tagline,.event .blurb,.event .facts,.event .rites,.event .steps,.event .btn-rice{display:none!important}
     .event-details{text-align:left;margin:8px auto 6px;max-width:400px;display:grid;gap:15px}
     .event-details .row{display:flex;gap:14px;align-items:flex-start;color:#2a1410;font-size:1.13rem;line-height:1.35}
     .event-details svg{flex:0 0 24px;width:24px;height:24px;stroke:#8e1230;fill:none;stroke-width:1.7;

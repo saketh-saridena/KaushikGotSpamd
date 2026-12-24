@@ -266,7 +266,13 @@ applyCrimsonSkin();
     @media(max-width:560px){.count-box{width:62px}.count-boxes{gap:8px}}
 
     .bar-nav a.events-nav{display:inline!important}
-    .floral-margins{display:none!important}#invitation .floral-margins{display:block!important}
+    .floral-margins{display:none!important}
+    .event h2{font-family:Cormorant Garamond,Georgia,serif!important;font-size:clamp(2.1rem,7vw,2.7rem)!important;color:#8e1230!important;font-weight:600!important}
+    .event .event-when{letter-spacing:.18em!important;text-transform:uppercase!important;font-size:.78rem!important;color:#b98a2f!important;font-weight:600!important}
+    .event .row{font-size:1rem!important;color:#4a3428!important}
+    .event .row b{font-weight:500!important}
+    .event .event-food{font-style:italic!important;color:#9a7b5f!important;font-size:.92rem!important}
+#invitation .floral-margins{display:block!important}
     .invite .invite-title{display:none!important}
     form.rsvp{background:#fffaf0!important;border:1px solid #d9b878!important;border-radius:20px!important;box-shadow:0 8px 24px rgba(120,60,20,.12)!important;padding:20px!important}
     form.rsvp .fun textarea{background:#fdf3e3!important;border:0!important;border-radius:12px!important}

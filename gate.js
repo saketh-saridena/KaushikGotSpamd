@@ -482,6 +482,13 @@ applyCrimsonSkin();
     /* Show the full illustration without the portrait photo's vertical scroll crop. */
     #wedding .event-photo{order:-1!important;display:block!important;width:min(460px,calc(100% - 32px))!important;aspect-ratio:4 / 5;height:auto!important;min-height:280px;margin:0 auto 10px;position:relative;overflow:hidden;border-radius:18px;box-shadow:0 0 0 2px #d9a441,0 12px 28px rgba(96,52,12,.16)}
     #wedding .event-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1!important;visibility:visible!important;transform:none!important}
+    #invitation{padding-top:34px!important;padding-bottom:30px!important}
+    #invitation .invite-bless{margin:0 0 18px!important}
+    #invitation .twins{gap:2px!important;margin:0 auto!important}
+    #invitation .twin{margin:0!important;padding:0!important}
+    #invitation .twin>*{margin-top:3px!important;margin-bottom:3px!important}
+    #invitation .amp,#invitation .invite-amp{margin:8px auto!important;line-height:1!important}
+    #invitation .scratch-card{margin-top:22px!important}
     .home-art{width:min(360px,78vw)!important}
     .home-art img{aspect-ratio:4 / 5;object-fit:cover}
     #sangeet .event-photo{order:-1!important;display:block!important;width:min(460px,calc(100% - 32px))!important;aspect-ratio:4 / 5;height:auto!important;min-height:280px;margin:0 auto 10px;position:relative;overflow:hidden;border-radius:18px;box-shadow:0 0 0 2px #d9a441,0 12px 28px rgba(96,52,12,.16)}

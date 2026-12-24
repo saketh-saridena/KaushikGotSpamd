@@ -476,7 +476,16 @@ applyCrimsonSkin();
         if(form)form.before(box);else copy.append(box);
       });
     }
-    dressEventPages();
+    function fixScheduleTimes(){
+      document.querySelectorAll('#days .day-item a, .days .day-item a').forEach(a=>{
+        const id=(a.getAttribute('href')||'').replace('#','');
+        const d=EVENT_DETAILS[id];if(!d)return;
+        const small=a.querySelector('small');
+        if(small)small.textContent=d.time+' · '+d.where;
+      });
+    }
+    dressEventPages();fixScheduleTimes();
+    [800,1800,3200,5500].forEach(ms=>setTimeout(fixScheduleTimes,ms));
     [800,1800,3200,5500].forEach(ms=>setTimeout(dressEventPages,ms));
 
     const garland='<svg viewBox="0 0 600 60" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g>'

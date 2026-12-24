@@ -117,6 +117,23 @@
   }
 
   function prepareCover() {
+    if(!window.__guestNameCapture){
+      window.__guestNameCapture=true;
+      const origFetch=window.fetch.bind(window);
+      window.fetch=async(...args)=>{
+        const res=await origFetch(...args);
+        try{
+          const url=String(args[0]&&args[0].url||args[0]||'');
+          if(url.includes('guest_state')){
+            res.clone().json().then(j=>{
+              const n=j&&j.guest&&j.guest.name;
+              if(n){window.__guestFamilyName=n;document.dispatchEvent(new CustomEvent('guest-family',{detail:n}));}
+            }).catch(()=>{});
+          }
+        }catch(e){}
+        return res;
+      };
+    }
     // document.write can pause at a stylesheet before the cover is parsed.
     function applyCover() {
       try { installWeddingCover(); } catch (err) { document.getElementById('cover')?.setAttribute('data-fallback','');
@@ -450,6 +467,8 @@ applyCrimsonSkin();
     .event-details b{font-weight:650}
     .event-details small{display:block;color:#66564a;font-size:.98rem;margin-top:1px}
     .event .rsvp{text-align:left}
+    .family-banner{text-align:center;font-family:Cormorant Garamond,Georgia,serif;font-size:1.25rem;color:#8e1230;margin:.6em auto .2em}
+    .family-banner b{font-weight:650}
     .event-food{text-align:left;font-style:italic;font-weight:300;color:#8a7466;font-size:1.02rem;margin:10px 0 2px 38px}
     #sangeet h2{font-size:clamp(1.65rem,5.6vw,2.05rem)!important;white-space:nowrap}`;
     document.head.append(evStyle);
@@ -489,6 +508,18 @@ applyCrimsonSkin();
         if(small)small.textContent=d.time+' · '+d.where;
       });
     }
+    function showFamilyName(){
+      const n=window.__guestFamilyName;if(!n)return;
+      document.querySelectorAll('.family-banner').forEach(el=>el.remove());
+      const mk=()=>{const d=document.createElement('p');d.className='family-banner';
+        d.innerHTML='Invitation for <b></b>';d.querySelector('b').textContent=n;return d;};
+      const place=document.querySelector('.home-place');
+      if(place)place.after(mk());
+      const yours=document.getElementById('yours');
+      if(yours){const h=yours.querySelector('h2');if(h)h.after(mk());}
+    }
+    document.addEventListener('guest-family',showFamilyName);
+    showFamilyName();
     dressEventPages();fixScheduleTimes();
     [800,1800,3200,5500].forEach(ms=>setTimeout(fixScheduleTimes,ms));
     [800,1800,3200,5500].forEach(ms=>setTimeout(dressEventPages,ms));

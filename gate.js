@@ -302,6 +302,7 @@ applyCrimsonSkin();
     #travel>*:not(.floral-margins),#yours>*:not(.floral-margins){position:relative;z-index:1}
     #yours,#yours h2,#yours p,#yours li,#yours span,#yours b,#yours small{color:#3a1a12!important}
     #yours h2{color:#8e1230!important}
+    #yours a,#yours em,#yours i,#yours strong,#yours div{color:#7a4a1f!important}
     #welcome .hero-copy{background:transparent!important}
     @media(min-width:701px){
      .home-art{width:min(460px,100%)!important}

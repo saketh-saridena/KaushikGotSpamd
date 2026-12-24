@@ -271,6 +271,11 @@ applyCrimsonSkin();
     form.rsvp{background:#fffaf0!important;border:1px solid #d9b878!important;border-radius:20px!important;box-shadow:0 8px 24px rgba(120,60,20,.12)!important;padding:20px!important}
     form.rsvp .fun textarea{background:#fdf3e3!important;border:0!important;border-radius:12px!important}
     .event:not(#wedding) form.rsvp .fun{display:none!important}
+    form.rsvp{font-family:Georgia,serif!important;letter-spacing:.02em}
+    form.rsvp button,form.rsvp label{font-family:Georgia,serif!important}
+    form.rsvp .choices label,form.rsvp .choice{border:1.5px solid #b98a2f!important;border-radius:999px!important;background:transparent!important;color:#6d0f24!important;padding:12px 16px!important;transition:all .25s!important;cursor:pointer}
+    form.rsvp .choices label:hover,form.rsvp .choice:hover{background:#b98a2f!important;color:#fff!important;transform:translateY(-2px)}
+    form.rsvp .choices label:has(input:checked),form.rsvp .choice:has(input:checked){background:#8e1230!important;color:#fff!important;border-color:#8e1230!important}
     @media(min-width:700px){.bar{max-width:560px!important;margin:0 auto!important;left:0!important;right:0!important}.bar-nav{flex-wrap:nowrap!important;gap:14px!important}.bar-nav a{white-space:nowrap!important;font-size:.95rem!important}}
     .fun-about{display:none!important}
     form.rsvp .fun{display:block!important;margin-top:14px;text-align:left}

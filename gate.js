@@ -463,9 +463,9 @@ applyCrimsonSkin();
     evStyle.textContent=`
     .event{overflow:hidden}
     /* Show the full illustration without the portrait photo's vertical scroll crop. */
-    #haldi .event-photo{aspect-ratio:3 / 2;height:auto;border-radius:18px;background:#fff3cf;
+    #haldi .event-photo{display:block!important;width:min(460px,calc(100% - 32px))!important;aspect-ratio:1 / 1;height:auto!important;min-height:280px;margin:0 auto 10px;position:relative;overflow:hidden;border-radius:18px;background:#fff3cf;
      box-shadow:0 0 0 2px #d9a441,0 12px 28px rgba(96,52,12,.16)}
-    #haldi .event-photo img{inset:0;height:100%;object-fit:contain;transform:none!important;will-change:auto}
+    #haldi .event-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1!important;visibility:visible!important;transform:none!important;will-change:auto}
     .event-copy{text-align:center;max-width:470px;margin-inline:auto;position:relative;z-index:1}
     .event .event-when{text-align:center;color:#a8741a;font-weight:600;letter-spacing:.04em}
     .event h2{font-size:clamp(1.9rem,6.8vw,2.45rem)!important;line-height:1.08;text-align:center;

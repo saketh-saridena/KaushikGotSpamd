@@ -590,6 +590,7 @@ applyCrimsonSkin();
     }
     document.addEventListener('guest-family',showFamilyName);
     showFamilyName();
+const addEventsNav=()=>{if(document.querySelector('.events-nav'))return;const yours=document.querySelector('a[href="#yours"]');if(!yours)return;const a=document.createElement('a');a.className='events-nav';a.href='#schedule';a.textContent='Events';a.style.cssText='margin-right:16px;color:#8e1230;font-weight:600;text-decoration:none';yours.parentNode.insertBefore(a,yours);};addEventsNav();[800,2000,4000].forEach(ms=>setTimeout(addEventsNav,ms));
     dressEventPages();fixScheduleTimes();
     function insertGallery(){if(!document.getElementById('gallery')){
       const wed=document.getElementById('wedding');
@@ -598,7 +599,6 @@ applyCrimsonSkin();
         const sec=document.createElement('section');sec.id='gallery';
         sec.innerHTML='<h2>Our moments</h2><p class="gallery-sub">A few of our favourite frames</p><div class="gallery-grid">'+
           GALLERY.map((src,i)=>'<figure'+(i===GALLERY.length-1?' class="wide"':'')+'><img loading="lazy" alt="Spandana and Kaushik" src="'+src+'"></figure>').join('')+'</div><div class="gallery-dots">'+GALLERY.map(()=>'<i></i>').join('')+'</div><p class="gallery-caption">Sweet smiles &amp; shared dreams</p>';
-        const addEventsNav=()=>{if(document.querySelector('.events-nav'))return;const yours=document.querySelector('a[href="#yours"]');if(!yours)return;const a=document.createElement('a');a.className='events-nav';a.href='#schedule';a.textContent='Events';a.style.cssText='margin-right:16px;color:#8e1230;font-weight:600;text-decoration:none';yours.parentNode.insertBefore(a,yours);};addEventsNav();[800,2000,4000].forEach(ms=>setTimeout(addEventsNav,ms));
     const grid=sec.querySelector('.gallery-grid'),figs=[...sec.querySelectorAll('figure')],dots=[...sec.querySelectorAll('.gallery-dots i')];
         const mark=()=>{const c=grid.scrollLeft+grid.clientWidth/2;let best=0,bd=1e9;figs.forEach((f,i)=>{const d=Math.abs(f.offsetLeft+f.offsetWidth/2-c);if(d<bd){bd=d;best=i}});figs.forEach((f,i)=>f.classList.toggle('active',i===best));dots.forEach((d,i)=>d.classList.toggle('on',i===best))};
         grid.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});setTimeout(mark,300);

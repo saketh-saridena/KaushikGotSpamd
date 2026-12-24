@@ -459,11 +459,11 @@ applyCrimsonSkin();
 
 
     const EVENT_DETAILS={
-      pellikuthuru:{food:'Veg lunch will be served',name:'Pelli Kuthuru and Pelli Koduku',when:'Thursday, March 11, 2027',time:'Starts at 9:30 AM',where:'RhFarm',map:'https://www.google.com/maps/search/?api=1&query=7939+County+Road+101+Celina+TX+75009',attire:'To be announced',tag:'Spandana becomes the bride.'},
-      mehendi:{food:'Veg dinner will be served',name:'Mehendi',when:'Thursday, March 11, 2027',time:'Starts at 6:30 PM',where:'RhFarm',map:'https://www.google.com/maps/search/?api=1&query=7939+County+Road+101+Celina+TX+75009',attire:'To be announced',tag:'Lantern light, darkening hands.'},
-      sangeet:{food:'Dinner will be served',name:'Engagement & Sangeet',when:'Friday, March 12, 2027',time:'Starts at 6:30 PM',where:'Avula Ranch',map:'https://www.google.com/maps/search/?api=1&query=8411+Shady+Brook+Ln+Celina+TX+75009',attire:'To be announced',tag:'Everybody dances. Yes, you too.'},
-      haldi:{food:'Veg snacks will be served',name:'Haldi',when:'Saturday, March 13, 2027',time:'Starts at 3:00 PM',where:'RhFarm',map:'https://www.google.com/maps/search/?api=1&query=7939+County+Road+101+Celina+TX+75009',attire:'To be announced',tag:'Turmeric, and plenty of it.'},
-      wedding:{food:'Veg breakfast and lunch will be served',name:'Wedding',when:'Sunday, March 14, 2027',time:'Starts at 10:00 AM',where:'Avula Ranch',map:'https://www.google.com/maps/search/?api=1&query=8411+Shady+Brook+Ln+Celina+TX+75009',attire:'To be announced',tag:'The muhurtham.'}
+      pellikuthuru:{food:'Veg lunch will be served',name:'Pelli Kuthuru and Pelli Koduku',when:'Thursday, March 11, 2027',time:'Starts at 9:30 AM',where:'7939 County Road 101, Celina, TX 75009',short:'RhFarm',map:'https://www.google.com/maps/search/?api=1&query=7939+County+Road+101+Celina+TX+75009',attire:'To be announced',tag:'Spandana becomes the bride.'},
+      mehendi:{food:'Veg dinner will be served',name:'Mehendi',when:'Thursday, March 11, 2027',time:'Starts at 6:30 PM',where:'7939 County Road 101, Celina, TX 75009',short:'RhFarm',map:'https://www.google.com/maps/search/?api=1&query=7939+County+Road+101+Celina+TX+75009',attire:'To be announced',tag:'Lantern light, darkening hands.'},
+      sangeet:{food:'Dinner will be served',name:'Engagement & Sangeet',when:'Friday, March 12, 2027',time:'Starts at 6:30 PM',where:'8411 Shady Brook Ln, Celina, TX 75009',short:'Avula Ranch',map:'https://www.google.com/maps/search/?api=1&query=8411+Shady+Brook+Ln+Celina+TX+75009',attire:'To be announced',tag:'Everybody dances. Yes, you too.'},
+      haldi:{food:'Veg snacks will be served',name:'Haldi',when:'Saturday, March 13, 2027',time:'Starts at 3:00 PM',where:'7939 County Road 101, Celina, TX 75009',short:'RhFarm',map:'https://www.google.com/maps/search/?api=1&query=7939+County+Road+101+Celina+TX+75009',attire:'To be announced',tag:'Turmeric, and plenty of it.'},
+      wedding:{food:'Veg breakfast and lunch will be served',name:'Wedding',when:'Sunday, March 14, 2027',time:'Starts at 10:00 AM',where:'8411 Shady Brook Ln, Celina, TX 75009',short:'Avula Ranch',map:'https://www.google.com/maps/search/?api=1&query=8411+Shady+Brook+Ln+Celina+TX+75009',attire:'To be announced',tag:'The muhurtham.'}
     };
     const factsFor=d=>'<dt>Time</dt><dd>'+d.time+'</dd><dt>Where</dt><dd>'+d.where
       +'</dd><dt>Attire</dt><dd>'+d.attire+'</dd>';
@@ -484,7 +484,7 @@ applyCrimsonSkin();
           const d=EVENT_DETAILS[id];
           return '<li class="day-item"><a href="#'+id+'"><span class="day-text">'
             +'<span class="day-date">'+d.when+'</span><b>'+d.name+'</b>'
-            +'<small>'+d.time+' · '+d.where+'</small></span></a></li>';
+            +'<small>'+d.time+' · '+(d.short||d.where)+'</small></span></a></li>';
         }).join('');
       }
       const events=document.getElementById('events');
@@ -604,7 +604,7 @@ applyCrimsonSkin();
         const id=(a.getAttribute('href')||'').replace('#','');
         const d=EVENT_DETAILS[id];if(!d)return;
         const small=a.querySelector('small');
-        if(small)small.textContent=d.time+' · '+d.where;
+        if(small)small.textContent=d.time+' · '+(d.short||d.where);
       });
     }
     function showFamilyName(){

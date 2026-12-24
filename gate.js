@@ -124,7 +124,7 @@
       .replace(/"event-mehendi"\s*:\s*"[^"]*"/, '"event-mehendi":"' + mehArt + '"')
       .replace(/"event-sangeet"\s*:\s*"[^"]*"/, '"event-sangeet":"' + sanArt + '"')
       .replace(/"event-wedding"\s*:\s*"[^"]*"/, '"event-wedding":"' + wedArt + '"');
-        html=html.replace(/(<a[^>]*href="#yours"[^>]*>)/,'<a class="events-nav" href="#schedule" style="margin-right:16px;color:#8e1230;font-weight:600;text-decoration:none">Events</a>$1');
+        html=html.replace('<a href="#yours">Your RSVPs</a>','<a class="events-nav" href="#schedule" style="margin-right:16px;color:#8e1230;font-weight:600;text-decoration:none">Events</a><a href="#yours">Your RSVPs</a>');
     return html.replace(/(<button id="open"[^>]*?) autofocus/, '$1').replace('<head>',`<head><style>
       #cover:not([data-fold]){background:#930b21}
       #cover:not([data-fold])::before{content:none}

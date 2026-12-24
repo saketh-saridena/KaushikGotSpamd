@@ -389,11 +389,11 @@ applyCrimsonSkin();
 
 
     const EVENT_DETAILS={
-      pellikuthuru:{name:'Pellikuthuru',when:'Thursday, March 11, 2027',time:'Starts at 9:30 AM',where:'Venue to be announced',attire:'To be announced',tag:'Spandana becomes the bride.'},
-      mehendi:{name:'Mehendi',when:'Thursday, March 11, 2027',time:'Starts at 6:30 PM',where:'Venue to be announced',attire:'To be announced',tag:'Lantern light, darkening hands.'},
-      sangeet:{name:'Engagement & Sangeet',when:'Friday, March 12, 2027',time:'Starts at 6:30 PM',where:'Avula Ranch',attire:'To be announced',tag:'Everybody dances. Yes, you too.'},
-      haldi:{name:'Haldi',when:'Saturday, March 13, 2027',time:'Starts at 3:00 PM',where:'Venue to be announced',attire:'To be announced',tag:'Turmeric, and plenty of it.'},
-      wedding:{name:'Wedding',when:'Sunday, March 14, 2027',time:'Starts at 10:00 AM',where:'Avula Ranch',attire:'To be announced',tag:'The muhurtham.'}
+      pellikuthuru:{food:'Lunch will be served',name:'Pellikuthuru',when:'Thursday, March 11, 2027',time:'Starts at 9:30 AM',where:'Venue to be announced',attire:'To be announced',tag:'Spandana becomes the bride.'},
+      mehendi:{food:'Dinner will be served',name:'Mehendi',when:'Thursday, March 11, 2027',time:'Starts at 6:30 PM',where:'Venue to be announced',attire:'To be announced',tag:'Lantern light, darkening hands.'},
+      sangeet:{food:'Dinner will be served',name:'Engagement & Sangeet',when:'Friday, March 12, 2027',time:'Starts at 6:30 PM',where:'Avula Ranch',attire:'To be announced',tag:'Everybody dances. Yes, you too.'},
+      haldi:{food:'Snacks will be served',name:'Haldi',when:'Saturday, March 13, 2027',time:'Starts at 3:00 PM',where:'Venue to be announced',attire:'To be announced',tag:'Turmeric, and plenty of it.'},
+      wedding:{food:'Breakfast and lunch will be served',name:'Wedding',when:'Sunday, March 14, 2027',time:'Starts at 10:00 AM',where:'Avula Ranch',attire:'To be announced',tag:'The muhurtham.'}
     };
     const factsFor=d=>'<dt>Time</dt><dd>'+d.time+'</dd><dt>Where</dt><dd>'+d.where
       +'</dd><dt>Attire</dt><dd>'+d.attire+'</dd>';
@@ -450,6 +450,7 @@ applyCrimsonSkin();
     .event-details b{font-weight:650}
     .event-details small{display:block;color:#66564a;font-size:.98rem;margin-top:1px}
     .event .rsvp{text-align:left}
+    .event-food{text-align:center;font-style:italic;color:#76232c;font-size:1.12rem;margin:.15em auto .5em}
     #sangeet h2{font-size:clamp(1.65rem,5.6vw,2.05rem)!important;white-space:nowrap}`;
     document.head.append(evStyle);
     const ICONS={
@@ -472,6 +473,10 @@ applyCrimsonSkin();
           +'<div class="row">'+ICONS.clock+'<span>'+d.time+'</span></div>'
           +'<div class="row">'+ICONS.pin+'<span><b>'+d.where+'</b></span></div>'
           +'<div class="row">'+ICONS.shirt+'<span>Attire: '+d.attire+'</span></div>';
+        if(d.food&&!copy.querySelector('.event-food')){
+          const fp=document.createElement('p');fp.className='event-food';fp.textContent=d.food;
+          const h2=copy.querySelector('h2');if(h2)h2.after(fp);
+        }
         const form=copy.querySelector('.rsvp');
         if(form)form.before(box);else copy.append(box);
       });

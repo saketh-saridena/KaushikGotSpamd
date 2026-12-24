@@ -430,11 +430,11 @@ applyCrimsonSkin();
 
 
     const EVENT_DETAILS={
-      pellikuthuru:{food:'Lunch will be served',name:'Pelli Kuthuru and Pelli Koduku',when:'Thursday, March 11, 2027',time:'Starts at 9:30 AM',where:'RH Farm Life, Celina, Texas',attire:'To be announced',tag:'Spandana becomes the bride.'},
-      mehendi:{food:'Dinner will be served',name:'Mehendi',when:'Thursday, March 11, 2027',time:'Starts at 6:30 PM',where:'RH Farm Life, Celina, Texas',attire:'To be announced',tag:'Lantern light, darkening hands.'},
-      sangeet:{food:'Dinner will be served',name:'Engagement & Sangeet',when:'Friday, March 12, 2027',time:'Starts at 6:30 PM',where:'Avula Ranch, Celina, Texas',attire:'To be announced',tag:'Everybody dances. Yes, you too.'},
-      haldi:{food:'Snacks will be served',name:'Haldi',when:'Saturday, March 13, 2027',time:'Starts at 3:00 PM',where:'RH Farm Life, Celina, Texas',attire:'To be announced',tag:'Turmeric, and plenty of it.'},
-      wedding:{food:'Breakfast and lunch will be served',name:'Wedding',when:'Sunday, March 14, 2027',time:'Starts at 10:00 AM',where:'Avula Ranch, Celina, Texas',attire:'To be announced',tag:'The muhurtham.'}
+      pellikuthuru:{food:'Lunch will be served',name:'Pelli Kuthuru and Pelli Koduku',when:'Thursday, March 11, 2027',time:'Starts at 9:30 AM',where:'RH Farm Life, Celina, Texas',map:'https://www.google.com/maps/search/?api=1&query=RH+Farm+Life+Celina+TX',attire:'To be announced',tag:'Spandana becomes the bride.'},
+      mehendi:{food:'Dinner will be served',name:'Mehendi',when:'Thursday, March 11, 2027',time:'Starts at 6:30 PM',where:'RH Farm Life, Celina, Texas',map:'https://www.google.com/maps/search/?api=1&query=RH+Farm+Life+Celina+TX',attire:'To be announced',tag:'Lantern light, darkening hands.'},
+      sangeet:{food:'Dinner will be served',name:'Engagement & Sangeet',when:'Friday, March 12, 2027',time:'Starts at 6:30 PM',where:'Avula Ranch, Celina, Texas',map:'https://www.google.com/maps/search/?api=1&query=Avula+Ranch+Celina+TX',attire:'To be announced',tag:'Everybody dances. Yes, you too.'},
+      haldi:{food:'Snacks will be served',name:'Haldi',when:'Saturday, March 13, 2027',time:'Starts at 3:00 PM',where:'RH Farm Life, Celina, Texas',map:'https://www.google.com/maps/search/?api=1&query=RH+Farm+Life+Celina+TX',attire:'To be announced',tag:'Turmeric, and plenty of it.'},
+      wedding:{food:'Breakfast and lunch will be served',name:'Wedding',when:'Sunday, March 14, 2027',time:'Starts at 10:00 AM',where:'Avula Ranch, Celina, Texas',map:'https://www.google.com/maps/search/?api=1&query=Avula+Ranch+Celina+TX',attire:'To be announced',tag:'The muhurtham.'}
     };
     const factsFor=d=>'<dt>Time</dt><dd>'+d.time+'</dd><dt>Where</dt><dd>'+d.where
       +'</dd><dt>Attire</dt><dd>'+d.attire+'</dd>';
@@ -598,7 +598,8 @@ applyCrimsonSkin();
         const sec=document.createElement('section');sec.id='gallery';
         sec.innerHTML='<h2>Our moments</h2><p class="gallery-sub">A few of our favourite frames</p><div class="gallery-grid">'+
           GALLERY.map((src,i)=>'<figure'+(i===GALLERY.length-1?' class="wide"':'')+'><img loading="lazy" alt="Spandana and Kaushik" src="'+src+'"></figure>').join('')+'</div><div class="gallery-dots">'+GALLERY.map(()=>'<i></i>').join('')+'</div><p class="gallery-caption">Sweet smiles &amp; shared dreams</p>';
-        const grid=sec.querySelector('.gallery-grid'),figs=[...sec.querySelectorAll('figure')],dots=[...sec.querySelectorAll('.gallery-dots i')];
+        if(!document.querySelector('.events-nav')){const bar=document.querySelector('.bar');if(bar){const a=document.createElement('a');a.className='events-nav';a.href='#schedule';a.textContent='Events';a.style.cssText='margin-left:auto;margin-right:14px;color:#8e1230;font-weight:600;text-decoration:none';const rsvp=[...bar.querySelectorAll('a,button')].find(e=>/Your RSVPs/.test(e.textContent));if(rsvp)bar.insertBefore(a,rsvp);else bar.appendChild(a);}}
+    const grid=sec.querySelector('.gallery-grid'),figs=[...sec.querySelectorAll('figure')],dots=[...sec.querySelectorAll('.gallery-dots i')];
         const mark=()=>{const c=grid.scrollLeft+grid.clientWidth/2;let best=0,bd=1e9;figs.forEach((f,i)=>{const d=Math.abs(f.offsetLeft+f.offsetWidth/2-c);if(d<bd){bd=d;best=i}});figs.forEach((f,i)=>f.classList.toggle('active',i===best));dots.forEach((d,i)=>d.classList.toggle('on',i===best))};
         grid.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});setTimeout(mark,300);
         wed.after(sec);

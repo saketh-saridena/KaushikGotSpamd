@@ -169,6 +169,8 @@ applyCrimsonSkin();
     section{position:relative}
     .edge-art{position:absolute;top:0;left:0;right:0;height:60px;pointer-events:none;z-index:0}
     .edge-art svg{width:100%;height:100%}
+    /* Keep the welcome garland inside the schedule's existing top padding. */
+    #schedule > .frame-decor.top{max-height:clamp(48px,9vh,96px)}
     #petals{position:fixed;inset:0;width:100%;height:100%;z-index:65;pointer-events:none}
 
     #welcome{position:relative;overflow:hidden}
@@ -496,7 +498,10 @@ applyCrimsonSkin();
         return s+'<path d="M'+(x-7)+' '+(drop+7)+'h14l-3 11h-8Z" fill="#b8862b"/>';}).join('')
      +'<path d="M0 4C60 32 90 10 130 42 70 42 25 28 0 4Z" fill="#2f6b3a" opacity=".85"/>'
      +'<path d="M600 4C540 32 510 10 470 42 530 42 575 28 600 4Z" fill="#2f6b3a" opacity=".85"/></g></svg>';
-    document.querySelectorAll('.invite,.schedule,.travel,.yours').forEach(sec=>{
+    const schedule=document.getElementById('schedule');
+    const welcomeGarland=welcome?.querySelector('.frame-decor.top');
+    if(schedule && welcomeGarland) schedule.prepend(welcomeGarland.cloneNode(false));
+    document.querySelectorAll('.invite,.travel,.yours').forEach(sec=>{
       const d=document.createElement('div');d.className='edge-art';d.setAttribute('aria-hidden','true');
       d.innerHTML=garland;sec.prepend(d);});
 

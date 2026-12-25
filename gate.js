@@ -595,6 +595,21 @@ applyCrimsonSkin();
     .event-food{text-align:left;font-style:italic;font-weight:300;color:#8a7466;font-size:1.02rem;margin:10px 0 2px 38px}
     #sangeet h2{font-size:clamp(1.65rem,5.6vw,2.05rem)!important;white-space:nowrap}`;
     document.head.append(evStyle);
+    const lap=document.createElement('style');lap.textContent=`@media(min-width:1024px){
+    body{max-width:none!important;margin:0!important}
+    .bar{width:100%!important;left:0!important;right:0!important;transform:none!important}
+    #welcome{max-width:1200px!important;margin:0 auto!important}
+    #welcome .hero-names{font-size:88px!important}
+    #welcome .hero-photo{width:min(560px,80%)!important;margin:24px auto!important}
+    #welcome .hero-photo img{width:100%!important;height:auto!important}
+    .event{max-width:1180px!important;margin:0 auto!important}
+    .event h2{font-size:3.4rem!important}
+    #wedding .event-photo,#sangeet .event-photo,#mehendi .event-photo,#pellikuthuru .event-photo,#haldi .event-photo{width:min(560px,90%)!important}
+    .event-details{max-width:640px!important;font-size:1.15rem!important}
+    #gallery .gallery-grid{max-width:1180px!important;margin:0 auto!important}
+    #all-rsvp{max-width:920px!important;margin-left:auto!important;margin-right:auto!important}
+    #schedule{max-width:920px!important;margin:0 auto!important}
+    }`;document.head.append(lap);
     const ICONS={
       cal:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
       clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',

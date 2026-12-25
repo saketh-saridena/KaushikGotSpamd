@@ -1030,7 +1030,7 @@ reduced.addEventListener('change',()=>{finish();control.hidden=reduced.matches})
   $('signout').addEventListener('click', () => signOut());
 
   (async function start() {
-    if (params.has('i') || (!session && !params.has('hosts'))) { await openGuest(); return; }
+    if (params.has('i') || !params.has('hosts')) { await openGuest(); return; }
     if (!session) { showSignIn(); return; }
     try {
       const t = await token();

@@ -614,7 +614,7 @@ applyCrimsonSkin();
     .event{min-height:auto!important;padding:28px 12px!important} #wedding .event-photo,#sangeet .event-photo,#mehendi .event-photo,#pellikuthuru .event-photo,#haldi .event-photo{width:min(400px,92%)!important} #all-rsvp{grid-column:1/-1!important;width:100%!important} #gallery{grid-column:1/-1!important;width:100%!important} #gallery figure{flex:0 0 auto!important;width:fit-content!important;overflow:hidden!important}
     #gallery figure img{height:560px!important;width:auto!important;display:block!important;object-fit:cover!important}
     }`;document.head.append(lap);
-    setInterval(()=>{document.querySelectorAll('.event-details a[href*="google.com/maps"]').forEach(a=>{a.style.pointerEvents='auto';a.style.position='relative';a.style.zIndex='5';a.style.cursor='pointer'});document.querySelectorAll('.floral-margins,canvas').forEach(e=>e.style.pointerEvents='none')},800);
+    setInterval(()=>{document.querySelectorAll('.event-details a[href*="google.com/maps"]').forEach(a=>{a.style.pointerEvents='auto';a.style.position='relative';a.style.zIndex='5';a.style.cursor='pointer'});document.querySelectorAll('.floral-margins,canvas:not(.scratch-foil)').forEach(e=>e.style.pointerEvents='none')},800);
     const ICONS={
       cal:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
       clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',

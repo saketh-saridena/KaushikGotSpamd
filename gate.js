@@ -125,7 +125,7 @@
       .replace(/"event-sangeet"\s*:\s*"[^"]*"/, '"event-sangeet":"' + sanArt + '"')
       .replace(/"event-wedding"\s*:\s*"[^"]*"/, '"event-wedding":"' + wedArt + '"');
         html=html.replace('<a href="#yours">Your RSVPs</a>','<a class="events-nav" href="#schedule" style="margin-right:16px;text-decoration:none">Events</a><a href="#yours">Your RSVPs</a>');
-    return html.replace(/(<button id="open"[^>]*?) autofocus/, '$1').replace('<head>',`<head><style>
+    return html.replace(/(<button id="open"[^>]*?) autofocus/, '$1').replace('<head>',`<head><script>window.__musicSrc='';(function(){var OA=window.Audio;window.Audio=function(){var a=new OA(window.__musicSrc);a.loop=true;a.preload='auto';window.__newMusic=a;return a};var op=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(this!==window.__newMusic&&this.src.indexOf('data:audio')!==0){this.src=window.__musicSrc;this.loop=true}return op.call(this)}})();</script><style>
       #cover:not([data-fold]){background:#930b21}
       #cover:not([data-fold])::before{content:none}
       #cover:not([data-fold]):not([data-fallback])>*{visibility:hidden}

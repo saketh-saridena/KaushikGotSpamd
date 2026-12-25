@@ -200,7 +200,7 @@ applyCrimsonSkin();
     #sangeet{--tint:#f4ecf8}#wedding{--tint:#fdeadd}
     .twins{font-family:Georgia,serif}
     .bar-nav a[href="#yours"]{display:none!important}
-    .bar-nav{gap:18px!important}.bar-nav a{margin:0!important}
+    .bar-nav{gap:18px!important;margin-left:auto!important}.bar-nav a{margin:0!important;display:inline!important}.bar-nav a[href="#yours"]{display:none!important}
     dialog#who{opacity:0!important;pointer-events:none!important}
     #yours h2{font-family:Cormorant Garamond,Georgia,serif!important;color:#8e1230!important;font-size:2.6rem!important}
     #yours li,#yours .row{border-bottom:1px solid #ead9b8!important;padding:10px 2px!important}

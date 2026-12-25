@@ -611,7 +611,7 @@ applyCrimsonSkin();
     #schedule{max-width:920px!important;margin:0 auto!important} .event-photo img{width:100%!important;height:100%!important;left:0!important;object-fit:cover!important}
     #events{display:grid!important;grid-template-columns:1fr 1fr!important;gap:28px!important;max-width:1400px!important;margin:0 auto!important;padding:0 32px!important}
     #events .event{width:100%!important}
-    #gallery figure{flex:0 0 auto!important;width:fit-content!important;overflow:hidden!important}
+    #gallery{grid-column:1/-1!important;width:100%!important} #gallery figure{flex:0 0 auto!important;width:fit-content!important;overflow:hidden!important}
     #gallery figure img{height:560px!important;width:auto!important;display:block!important;object-fit:cover!important}
     }`;document.head.append(lap);
     const ICONS={

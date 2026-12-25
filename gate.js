@@ -125,7 +125,7 @@
       .replace(/"event-sangeet"\s*:\s*"[^"]*"/, '"event-sangeet":"' + sanArt + '"')
       .replace(/"event-wedding"\s*:\s*"[^"]*"/, '"event-wedding":"' + wedArt + '"');
         html=html.split('https://vmibktrnxfscuytnewtw.supabase.co/storage/v1/object/public/site-music/nuvvena.mp3').join('');html=html.replace('<a href="#yours">Your RSVPs</a>','<a class="events-nav" href="#schedule" style="margin-right:16px;text-decoration:none">Events</a><a href="#yours">Your RSVPs</a>');
-    return html.replace(/(<button id="open"[^>]*?) autofocus/, '$1').replace('<head>',`<head><script>(function(){var op=HTMLMediaElement.prototype.play;window.__ourAudio=null;HTMLMediaElement.prototype.play=function(){if(this===window.__ourAudio)return op.call(this);return Promise.resolve()};document.addEventListener('click',function(e){if(e.target.closest('#cover,#open,.foldSeal')&&!window.__ourAudio){window.__ourAudio=new Audio('https://vmibktrnxfscuytnewtw.supabase.co/storage/v1/object/public/site-music/maangalyam.mp3');window.__ourAudio.loop=true;window.__ourAudio.volume=.7;op.call(window.__ourAudio)}else if(e.target.closest('#sound')&&window.__ourAudio){if(window.__ourAudio.paused)op.call(window.__ourAudio);else window.__ourAudio.pause()}},true)})();</script><style>
+    return html.replace(/(<button id="open"[^>]*?) autofocus/, '$1').replace('<head>',`<head><script>(function(){var op=HTMLMediaElement.prototype.play;window.__ourAudio=null;HTMLMediaElement.prototype.play=function(){if(this===window.__ourAudio)return op.call(this);return Promise.resolve()};document.addEventListener('click',function(e){if(e.target.closest('#cover,#open,.foldSeal')&&!window.__ourAudio){window.__ourAudio=new Audio('https://vmibktrnxfscuytnewtw.supabase.co/storage/v1/object/public/site-music/samaja-violin.mp3');window.__ourAudio.loop=true;window.__ourAudio.volume=.7;op.call(window.__ourAudio)}else if(e.target.closest('#sound')&&window.__ourAudio){if(window.__ourAudio.paused)op.call(window.__ourAudio);else window.__ourAudio.pause()}},true)})();</script><style>
       #cover:not([data-fold]){background:#930b21}
       #cover:not([data-fold])::before{content:none}
       #cover:not([data-fold]):not([data-fallback])>*{visibility:hidden}
@@ -133,7 +133,7 @@
   }
 
   function prepareCover() {
-    if(!window.__musicSkip){window.__musicSkip=true;window.__musicSrc='https://vmibktrnxfscuytnewtw.supabase.co/storage/v1/object/public/site-music/maangalyam.mp3';const OrigAudio=window.Audio;window.Audio=function(...a){const au=new OrigAudio(window.__musicSrc);au.preload='auto';au.loop=true;window.__newMusic=au;return au;}; const _play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(this!==window.__newMusic&&!this.src.startsWith('data:audio')){this.src=window.__musicSrc;this.loop=true;}return _play.call(this);};}
+    if(!window.__musicSkip){window.__musicSkip=true;window.__musicSrc='https://vmibktrnxfscuytnewtw.supabase.co/storage/v1/object/public/site-music/samaja-violin.mp3';const OrigAudio=window.Audio;window.Audio=function(...a){const au=new OrigAudio(window.__musicSrc);au.preload='auto';au.loop=true;window.__newMusic=au;return au;}; const _play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(this!==window.__newMusic&&!this.src.startsWith('data:audio')){this.src=window.__musicSrc;this.loop=true;}return _play.call(this);};}
     if(!window.__guestNameCapture){
       window.__guestNameCapture=true;
       const origFetch=window.fetch.bind(window);

@@ -199,6 +199,7 @@ applyCrimsonSkin();
     #pellikuthuru{--tint:#fdeef2}#mehendi{--tint:#eef6e4}#haldi{--tint:#fff3cf}
     #sangeet{--tint:#f4ecf8}#wedding{--tint:#fdeadd}
     .twins{font-family:Georgia,serif}
+    .bar-nav a[href="#yours"]{display:none!important}
     #yours h2{font-family:Cormorant Garamond,Georgia,serif!important;color:#8e1230!important;font-size:2.6rem!important}
     #yours li,#yours .row{border-bottom:1px solid #ead9b8!important;padding:10px 2px!important}
     #yours .status,#yours small{color:#b98a2f!important;font-weight:600!important;font-size:.9rem!important}

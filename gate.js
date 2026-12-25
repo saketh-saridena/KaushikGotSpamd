@@ -914,9 +914,9 @@ copy.appendChild(letter);
 // First play and every replay share one ordered list, including the illustration.
 const {homeArt,place}=insertWelcomeDetails(names,tag);
 const steps=[
- [copy.querySelector('.divine-line'),500],[copy.querySelector('.bloom'),350],[copy.querySelector('.hero-lead'),620],
- [names.firstElementChild,950],[names.querySelector('i'),480],[names.lastElementChild,950],
- [homeArt,700],[tag,450],[place,600],[letter,350]
+ [copy.querySelector('.divine-line'),600],[copy.querySelector('.bloom'),300],[copy.querySelector('.hero-lead'),600],
+ [names.firstElementChild,1200],[names.querySelector('i'),600],[names.lastElementChild,1200],
+ [homeArt,600],[tag,600],[place,600],[letter,600]
 ];
 css.textContent+=`
 #welcome{position:relative}

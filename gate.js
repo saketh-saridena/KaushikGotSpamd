@@ -608,7 +608,7 @@ applyCrimsonSkin();
     .event-details{max-width:640px!important;font-size:1.15rem!important}
     #gallery .gallery-grid{max-width:1180px!important;margin:0 auto!important}
     #all-rsvp{max-width:920px!important;margin-left:auto!important;margin-right:auto!important}
-    #schedule{max-width:920px!important;margin:0 auto!important} .event-photo img{width:100%!important;height:100%!important;left:0!important;object-fit:cover!important}
+    #schedule{max-width:none!important;margin:0!important} .event-photo img{width:100%!important;height:100%!important;left:0!important;object-fit:cover!important}
     #events{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:28px!important;max-width:1400px!important;margin:0 auto!important;padding:0 32px!important}
     #events .event{width:100%!important}
     .event{min-height:auto!important;padding:28px 12px!important} #wedding .event-photo,#sangeet .event-photo,#mehendi .event-photo,#pellikuthuru .event-photo,#haldi .event-photo{width:min(400px,92%)!important} #welcome .bloom{display:none!important} #all-rsvp{grid-column:1/-1!important;width:100%!important} #gallery{grid-column:1/-1!important;width:100%!important} #gallery figure{flex:0 0 auto!important;width:fit-content!important;overflow:hidden!important}

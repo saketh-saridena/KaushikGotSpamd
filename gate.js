@@ -1004,3 +1004,4 @@ reduced.addEventListener('change',()=>{finish();control.hidden=reduced.matches})
     }
   })();
 })();
+(function closing(){if(document.getElementById('closing-line'))return;const yours=document.getElementById('yours');if(!yours){setTimeout(closing,800);return;}const d=document.createElement('section');d.id='closing-line';d.style.cssText='text-align:center;padding:48px 20px 64px';d.innerHTML='<p style="font-family:Georgia,serif;font-style:italic;font-size:1.15rem;color:#7a1230;margin:0 0 10px">We would love for you to be there</p><p style="font-family:Cormorant Garamond,Georgia,serif;font-size:1.9rem;color:#8e1230;margin:0">Spandana &amp; Kaushik</p><p style="color:#8a6d3b;margin:6px 0 0">#KaushikGotSpam\'d</p>';yours.after(d);})();

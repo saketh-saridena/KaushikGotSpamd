@@ -899,7 +899,7 @@ css.textContent=`
 }
 `;
 document.head.append(css);
-copy.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" class="bloom" viewBox="0 0 60 36" fill="none" stroke="currentColor"><path d="M30 33Q12 18 30 2Q48 18 30 33ZM30 33Q7 34 9 10Q22 12 30 33Q38 12 51 10Q53 34 30 33ZM30 33Q10 40 1 21L11 24M30 33Q50 40 59 21L49 24"/></svg>');
+copy.insertAdjacentHTML('afterbegin','<p class="divine-line" style="text-align:center;color:#b98a2f;font:italic 600 clamp(16px,2vw,22px) Georgia,serif;letter-spacing:.08em;margin:0 0 6px">॥ Sri Ganeshaya Namaha ॥</p>');copy.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" class="bloom" viewBox="0 0 60 36" fill="none" stroke="currentColor"><path d="M30 33Q12 18 30 2Q48 18 30 33ZM30 33Q7 34 9 10Q22 12 30 33Q38 12 51 10Q53 34 30 33ZM30 33Q10 40 1 21L11 24M30 33Q50 40 59 21L49 24"/></svg>');
 photo.insertAdjacentHTML('beforeend','<a href="#invitation" class="letter">Read our invitation ↓</a>');
 const original=tag.textContent;
 const when=copy.querySelector('.hero-when');
@@ -914,7 +914,7 @@ copy.appendChild(letter);
 // First play and every replay share one ordered list, including the illustration.
 const {homeArt,place}=insertWelcomeDetails(names,tag);
 const steps=[
- [copy.querySelector('.bloom'),350],[copy.querySelector('.hero-lead'),620],
+ [copy.querySelector('.divine-line'),500],[copy.querySelector('.bloom'),350],[copy.querySelector('.hero-lead'),620],
  [names.firstElementChild,950],[names.querySelector('i'),480],[names.lastElementChild,950],
  [homeArt,700],[tag,450],[place,600],[letter,350]
 ];

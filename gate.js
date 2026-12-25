@@ -203,6 +203,7 @@ applyCrimsonSkin();
     .bar-nav{gap:18px!important;margin-left:auto!important}.bar-nav a{margin:0!important}
     dialog#who{display:none!important}
     #yours{display:none!important}
+    #schedule .day-status,#schedule .status,#schedule .pill,#schedule .badge{display:none!important}
     #yours h2{font-family:Cormorant Garamond,Georgia,serif!important;color:#8e1230!important;font-size:2.6rem!important}
     #yours li,#yours .row{border-bottom:1px solid #ead9b8!important;padding:10px 2px!important}
     #yours .status,#yours small{color:#b98a2f!important;font-weight:600!important;font-size:.9rem!important}
@@ -1005,3 +1006,4 @@ reduced.addEventListener('change',()=>{finish();control.hidden=reduced.matches})
   })();
 })();
 (function closing(){if(document.getElementById('closing-line'))return;const yours=document.getElementById('yours');if(!yours){setTimeout(closing,800);return;}const d=document.createElement('section');d.id='closing-line';d.style.cssText='text-align:center;padding:48px 20px 64px';d.innerHTML='<p style="font-family:Georgia,serif;font-style:italic;font-size:1.15rem;color:#7a1230;margin:0 0 10px">We would love for you to be there</p><p style="font-family:Cormorant Garamond,Georgia,serif;font-size:1.9rem;color:#8e1230;margin:0">Spandana &amp; Kaushik</p><p style="color:#8a6d3b;margin:6px 0 0">#KaushikGotSpam\'d</p>';yours.after(d);})();
+setInterval(()=>{document.querySelectorAll('#schedule *').forEach(e=>{if(e.children.length===0&&/^(Going(, \d+)?|Can't make it|RSVP)$/.test(e.textContent.trim()))e.style.display='none';});},1000);
